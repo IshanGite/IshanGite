@@ -1,8 +1,92 @@
 {
+ "snippet": [
+  "    fn select_neighbours_heuristic(",
+  "        &self,",
+  "        query: &[f32],",
+  "        candidates: impl Iterator<Item = u64>,",
+  "        m_max: usize,",
+  "    ) -> Vec<u64> {",
+  "        let mut sorted: Vec<(f32, u64)> = candidates",
+  "            .filter(|id| !self.tombstones.contains(id))",
+  "            .filter_map(|id| {",
+  "                self.nodes",
+  "                    .get(&id)",
+  "                    .map(|n| (l2_distance(query, &n.vector), id))",
+  "            })",
+  "            .collect();",
+  "        sorted.sort_by(|a, b| a.0.total_cmp(&b.0));",
+  "",
+  "        let mut result: Vec<u64> = Vec::with_capacity(m_max);",
+  "        let mut discarded: Vec<u64> = Vec::new();",
+  "",
+  "        for &(dist_eq, cand_id) in &sorted {",
+  "            if result.len() >= m_max {",
+  "                break;",
+  "            }",
+  "            let cand_vec = match self.nodes.get(&cand_id) {",
+  "                Some(n) => &n.vector,",
+  "                None => continue,"
+ ],
+ "feed": [
+  {
+   "repo": "Ragnarok",
+   "sha": "98cd13d",
+   "date": "2026-10-26",
+   "msg": "fix(agent): connection questions answered from the real connecto"
+  },
+  {
+   "repo": "Ragnarok",
+   "sha": "28924e8",
+   "date": "2026-10-26",
+   "msg": "fix(ui): small windows - compact header, scrolling graph bar and"
+  },
+  {
+   "repo": "Ragnarok",
+   "sha": "aef8966",
+   "date": "2026-10-26",
+   "msg": "fix(digest): loosen topic-merge thresholds (13/15 same-topic pai"
+  },
+  {
+   "repo": "Ragnarok",
+   "sha": "d10db64",
+   "date": "2026-10-26",
+   "msg": "feat(memory): relational memory (people and handles, joined only"
+  },
+  {
+   "repo": "Ragnarok",
+   "sha": "5ed3930",
+   "date": "2026-10-26",
+   "msg": "feat(graph): Flow view - the agents of Ragnarok with statuses, h"
+  },
+  {
+   "repo": "Ragnarok",
+   "sha": "ada3acb",
+   "date": "2026-10-26",
+   "msg": "feat(graph): observatory upgrade - pipeline ring, live path repl"
+  },
+  {
+   "repo": "EyesUp",
+   "sha": "879c5cf",
+   "date": "2026-09-06",
+   "msg": "merge(ui): gold-on-black theme"
+  },
+  {
+   "repo": "EyesUp",
+   "sha": "1555b16",
+   "date": "2026-09-06",
+   "msg": "feat(ui): gold on black - one thing on screen is gold, and it is"
+  },
+  {
+   "repo": "Spatio-Temporal-Tumour-Detection",
+   "sha": "56e0a28",
+   "date": "2026-09-01",
+   "msg": "Update README.md"
+  }
+ ],
  "created": "2024-11-10",
- "repos": 18,
+ "repos": 19,
  "followers": 14,
- "contributions": 200,
+ "contributions": 258,
  "days": [
   [
    "2025-11-23",
@@ -534,7 +618,7 @@
   ],
   [
    "2026-04-04",
-   2
+   3
   ],
   [
    "2026-04-05",
@@ -598,7 +682,7 @@
   ],
   [
    "2026-04-20",
-   0
+   3
   ],
   [
    "2026-04-21",
@@ -802,7 +886,7 @@
   ],
   [
    "2026-06-10",
-   0
+   2
   ],
   [
    "2026-06-11",
@@ -946,7 +1030,7 @@
   ],
   [
    "2026-07-16",
-   1
+   5
   ],
   [
    "2026-07-17",
@@ -966,7 +1050,7 @@
   ],
   [
    "2026-07-21",
-   0
+   1
   ],
   [
    "2026-07-22",
@@ -1090,7 +1174,7 @@
   ],
   [
    "2026-08-21",
-   2
+   7
   ],
   [
    "2026-08-22",
@@ -1150,11 +1234,11 @@
   ],
   [
    "2026-09-05",
-   0
+   15
   ],
   [
    "2026-09-06",
-   1
+   11
   ],
   [
    "2026-09-07",
@@ -1214,11 +1298,11 @@
   ],
   [
    "2026-09-21",
-   0
+   7
   ],
   [
    "2026-09-22",
-   0
+   1
   ],
   [
    "2026-09-23",
@@ -1230,11 +1314,11 @@
   ],
   [
    "2026-09-25",
-   0
+   1
   ],
   [
    "2026-09-26",
-   0
+   3
   ],
   [
    "2026-09-27",
@@ -1398,7 +1482,7 @@
   ],
   [
    "2026-11-06",
-   1
+   3
   ],
   [
    "2026-11-07",
@@ -1486,7 +1570,7 @@
   ],
   [
    "2026-11-28",
-   7
+   10
   ]
  ],
  "languages": {
@@ -1502,7 +1586,7 @@
   {
    "repo": "Strata",
    "size_kb": 4200,
-   "pushed": "2026-08-21",
+   "pushed": "2026-11-28",
    "stars": 1,
    "languages": {
     "Rust": 435160
@@ -1512,7 +1596,7 @@
   {
    "repo": "Tungsten-CC",
    "size_kb": 50,
-   "pushed": "2026-08-21",
+   "pushed": "2026-11-28",
    "stars": 0,
    "languages": {
     "C": 182676,
@@ -1580,7 +1664,7 @@
   {
    "repo": "Quasar-Compute",
    "size_kb": 323,
-   "pushed": "2026-08-21",
+   "pushed": "2026-11-28",
    "stars": 0,
    "languages": {
     "Python": 675589
@@ -1590,7 +1674,7 @@
   {
    "repo": "EyesUp",
    "size_kb": 1596,
-   "pushed": "2026-09-06",
+   "pushed": "2026-11-28",
    "stars": 0,
    "languages": {
     "Kotlin": 421795

@@ -55,12 +55,12 @@ GOLD = "#a8701c"
 HOLDINGS = [
     # ticker, repo, display, sector, one-liner
     ("STRT", "Strata", "Strata", "DATABASES", "distributed vector DB in Rust · Raft · DiskANN · TLA+"),
-    ("TUNG", "Tungsten-CC", "Tungsten-CC", "COMPILERS", "C compiler · SSA · graph-colouring regalloc · AMD64"),
+    ("TUNG", "Tungsten-CC", "Tungsten-CC", "COMPILERS", "WIP C compiler · lexer · parser · IR · SSA scaffolded"),
     ("RGNK", "Ragnarok", "Ragnarok", "AI SECURITY", "sovereign local AI agent · zero trust · 427 tests"),
     ("KVCH", "Kavach", "Kavach", "FINTECH RISK", "on-device guardian against coerced payments"),
     ("VCTR", "Vectra", "Vectra", "FINTECH", "graph-native ledger reconciliation · SHAP"),
     ("BTRE", "B-TreeStorageSystem", "B+Tree Store", "STORAGE", "disk B+ tree · LRU pool · SQL · live visualiser"),
-    ("DPTH", "DepthCore", "DepthCore", "GRAPHICS", "C++17 RGB-D reconstruction · point clouds"),
+    ("DPTH", "DepthCore", "DepthCore", "GRAPHICS", "early-stage C++ geometry + WebGL point-cloud viewer"),
     ("QSAR", "Quasar-Compute", "Quasar", "SPACE", "LEO compute scheduler · battery-ageing physics"),
     ("EYUP", "EyesUp", "EyesUp", "EDGE AI", "voice copilot for gig drivers · on-device NLU"),
     ("AXFM", "Axiom-FSM", "Axiom-FSM", "COMPILERS", "state-machine compiler + visual automata debugger"),
@@ -69,15 +69,14 @@ HOLDINGS = [
 
 TAPE = [  # facts from the public repos themselves
     ("STRT", "RUST · RAFT · TLA+ SPECS"),
-    ("TUNG", "C → SSA → AMD64"),
+    ("TUNG", "LEXER · PARSER · IR · WIP"),
     ("RGNK", "427 TESTS · ZERO TRUST"),
     ("KVCH", "230+ TESTS · 61 SCAM EVALS"),
     ("BTRE", "4 KiB PAGES · 64-FRAME LRU"),
     ("QSAR", "√t SEI · RAINFLOW · ARRHENIUS"),
     ("VCTR", "SHAP-EXPLAINED MATCHING"),
     ("EYUP", "100% ON-DEVICE · MR/HI/EN"),
-    ("DPTH", "C++17 · PYBIND11 · WEBGL"),
-]
+    ]
 
 SECTORS = [  # public repos by sector
     ("Infrastructure", ["Strata", "B-TreeStorageSystem", "Tungsten-CC", "Axiom-FSM", "DepthCore"], AMB),
@@ -162,7 +161,26 @@ def fetch_data() -> dict:
             "commits52w": commits,
         })
 
+    snippet = cached.get("snippet", [])
+    try:
+        src = gh(f"/repos/{USER}/Strata/contents/strata-index/src/hnsw.rs", token)
+        lines = base64.b64decode(src["content"]).decode().splitlines()
+        start = next(i for i, l in enumerate(lines) if "fn select_neighbours_heuristic" in l)
+        snippet = lines[start:start + 26]
+    except Exception:
+        pass
+    feed = []
+    for r in sorted((r for r in repos if not r["fork"] and r["name"] not in (USER, "til")), key=lambda r: r["pushed_at"], reverse=True)[:8]:
+        for c in gh(f"/repos/{USER}/{r['name']}/commits?per_page=6", token) or []:
+            if (c.get("author") or {}).get("login") != USER:
+                continue
+            feed.append({"repo": r["name"], "sha": c["sha"][:7], "date": c["commit"]["author"]["date"][:10],
+                         "msg": c["commit"]["message"].splitlines()[0][:64]})
+    feed.sort(key=lambda f: f["date"], reverse=True)
+
     data = {
+        "snippet": snippet,
+        "feed": feed[:9],
         "created": u["createdAt"][:10],
         "repos": u["repositories"]["totalCount"],
         "followers": u["followers"]["totalCount"],
@@ -273,6 +291,28 @@ def frame(w, h, rx=10):
     return f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{rx}" fill="none" stroke="{GRID2}"/>'
 
 
+def odometer(x, y, text, size=30, fill=WHT, delay=0.0, uid="o"):
+    """Rolling-digit counter: each digit spins a full turn, then lands on its value."""
+    cw = size * 0.6
+    out = ["<g>"]
+    for i, ch in enumerate(text):
+        cx = x + i * cw
+        if not ch.isdigit():
+            out.append(T(cx, y, ch, size=size, fill=fill, weight=600))
+            continue
+        n = int(ch) + 10
+        cid = f"{uid}{i}"
+        col = "".join(T(cx, y + k * size * 1.2, str(k % 10), size=size, fill=fill, weight=600) for k in range(n + 1))
+        out.append(f'<clipPath id="{cid}"><rect x="{cx - 1:.1f}" y="{y - size * 0.95:.1f}" width="{cw + 2:.1f}" height="{size * 1.2:.1f}"/></clipPath>'
+                   f'<g clip-path="url(#{cid})"><g style="animation:odo{n} {1.6 + i * .18:.2f}s cubic-bezier(.15,.85,.25,1) {delay + i * .06:.2f}s both">{col}</g></g>')
+    out.append("</g>")
+    return "".join(out)
+
+
+def odo_css(size):
+    return "".join(f"@keyframes odo{n}{{from{{transform:translateY(0)}}to{{transform:translateY(-{n * size * 1.2:.1f}px)}}}}" for n in range(10, 20))
+
+
 def money(n: float) -> str:
     return f"{n:,.0f}"
 
@@ -300,7 +340,12 @@ def terminal(d: dict) -> str:
     @keyframes ln{from{opacity:0}to{opacity:1}}
     .bl{animation:ln .01s linear both}
     .cur{animation:blink 1s steps(1) infinite}
-    """
+    @keyframes gR{0%,93%,100%{opacity:0;transform:none}94%{opacity:.9;transform:translate(-7px,2px)}95.5%{opacity:.7;transform:translate(5px,-1px)}97%{opacity:.85;transform:translate(-3px,0)}}
+    @keyframes gC{0%,93%,100%{opacity:0;transform:none}94%{opacity:.9;transform:translate(7px,-2px)}95.5%{opacity:.7;transform:translate(-5px,1px)}97%{opacity:.85;transform:translate(3px,0)}}
+    @keyframes sl{0%,93.5%,97.5%,100%{opacity:0;transform:none}94%{opacity:1;transform:translateX(26px)}95%{opacity:1;transform:translateX(-18px)}96.5%{opacity:1;transform:translateX(9px)}}
+    .gR{animation:gR 6s steps(1) 4s infinite;mix-blend-mode:screen}.gC{animation:gC 6s steps(1) 4s infinite;mix-blend-mode:screen}
+    .sl1{animation:sl 6s steps(1) 4s infinite}.sl2{animation:sl 6s steps(1) 4.07s infinite reverse}
+    """ + odo_css(30)
     b = [f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="10"/></clipPath>'
          f'<linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{UP}" stop-opacity=".35"/><stop offset="1" stop-color="{UP}" stop-opacity="0"/></linearGradient>'
          f'<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".018"/></pattern></defs>'
@@ -334,8 +379,14 @@ def terminal(d: dict) -> str:
     # left: initiating coverage
     x0 = 44
     b.append(f'<g class="r1">{T(x0, 112, "EQUITY RESEARCH  ·  INITIATING COVERAGE", size=12.5, fill=AMB, ls=2.5)}</g>')
-    b.append(f'<g class="r2">{T(x0 - 6, 238, "Ishan", cls="s", size=150, fill=WHT, ls=-3)}'
-             f'{T(x0 - 6, 372, "Gite.", cls="s i", size=150, fill=AMB, ls=-3)}</g>')
+    nm = lambda f1, f2: f'{T(x0 - 6, 238, "Ishan", cls="s", size=150, fill=f1, ls=-3)}{T(x0 - 6, 372, "Gite.", cls="s i", size=150, fill=f2, ls=-3)}'
+    b.append('<defs><clipPath id="band1"><rect x="0" y="150" width="640" height="26"/></clipPath><clipPath id="band2"><rect x="0" y="300" width="640" height="34"/></clipPath></defs>')
+    b.append(f'<g class="r2">'
+             f'<g class="gR">{nm("#ff2a55", "#ff2a55")}</g><g class="gC">{nm("#00e5ff", "#00e5ff")}</g>'
+             f'{nm(WHT, AMB)}'
+             f'<g clip-path="url(#band1)"><g class="sl1"><rect x="0" y="150" width="640" height="26" fill="{K0}"/>{nm(WHT, AMB)}</g></g>'
+             f'<g clip-path="url(#band2)"><g class="sl2"><rect x="0" y="300" width="640" height="34" fill="{K0}"/>{nm("#00e5ff", AMB)}</g></g>'
+             f'</g>')
     b.append('<g class="r3">')
     b.append(T(x0, 420, "builds the layer everyone else imports:", size=15.5, fill=GRY))
     b.append(T(x0, 444, "databases, compilers, risk engines, on-device AI.", size=15.5, fill=WHT))
@@ -384,6 +435,12 @@ def terminal(d: dict) -> str:
     area = line + f" L{X(len(cum) - 1):.1f},{py1} L{X(0):.1f},{py1} Z"
     b.append(f'<path class="area" d="{area}" fill="url(#ar)"/>')
     b.append(f'<path class="line" d="{line}" fill="none" stroke="{UP}" stroke-width="2.2" stroke-linejoin="round"/>')
+    b.append(f'<defs><clipPath id="plot"><rect x="{px0}" y="{py0 - 10}" width="{px1 - px0}" height="{py1 - py0 + 10}"/></clipPath></defs>'
+             f'<g clip-path="url(#plot)"><g opacity="0"><animate attributeName="opacity" values="0;1" begin="5.4s" dur=".3s" fill="freeze"/>'
+             f'<animateMotion dur="7s" begin="5.4s" repeatCount="indefinite" path="{line}" calcMode="paced"/>'
+             f'<line x1="0" x2="0" y1="-400" y2="400" stroke="{AMB}" stroke-opacity=".55" stroke-dasharray="2 3"/>'
+             f'<line x1="-700" x2="700" y1="0" y2="0" stroke="{AMB}" stroke-opacity=".35" stroke-dasharray="2 3"/>'
+             f'<circle r="5" fill="{K0}" stroke="{AMB}" stroke-width="2"/></g></g>')
     lx, ly = X(len(cum) - 1), Y(cum[-1])
     b.append(f'<line x1="{px0}" x2="{px1}" y1="{ly:.1f}" y2="{ly:.1f}" stroke="{UP}" stroke-opacity=".5" stroke-dasharray="3 3"/>')
     b.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="4" fill="{UP}"/><circle cx="{lx:.1f}" cy="{ly:.1f}" r="4" fill="none" stroke="{UP}">'
@@ -416,7 +473,7 @@ def terminal(d: dict) -> str:
     for i, (k, v, col) in enumerate(stats):
         x = 44 + i * cw_
         b.append(T(x, sy + 34, k, size=11, fill=GRY2, ls=1.8))
-        b.append(T(x, sy + 72, v, size=30, fill=col, weight=600))
+        b.append(odometer(x, sy + 72, v, size=30, fill=col, delay=3.0 + i * .12, uid=f"s{i}_"))
         if i:
             b.append(f'<line x1="{x - 18}" x2="{x - 18}" y1="{sy + 20}" y2="{sy + 82}" stroke="{GRID}"/>')
     # command line
@@ -521,7 +578,7 @@ def memo(d) -> str:
     b.append(f'<g class="k" style="animation-delay:.25s">{T(62, 206, "The opportunity.", cls="s", size=78, fill=INK, ls=-1.5)}</g>')
 
     hl = [
-        ("Builds the layer others import.", ["A vector database, a C compiler, a storage engine and a", "sovereign AI agent, each written from first principles."]),
+        ("Builds the layer others import.", ["A vector database, a storage engine, a sovereign AI agent", "and an orbital compute simulator, from first principles."]),
         ("Works where errors are expensive.", ["Ledger reconciliation, payment-fraud defence, medical", "imaging and orbital compute: domains with real consequences."]),
         ("Verification is the default.", ["TLA+ specifications, 400+ test suites, integrity checkers", "and deliberate fault injection to prove they work."]),
         ("Ships at both speeds.", ["One-hour hackathon builds and long, documented", "production-grade engagements."]),
@@ -797,7 +854,7 @@ def skyline(d) -> str:
 # ═════════════════════════════════════════════════════════════════════════════
 TOMBS = [
     ("STRT", "Strata", "Distributed vector database", "Rust · Raft · DiskANN · TLA+", "databases"),
-    ("TUNG", "Tungsten-CC", "Optimising C compiler", "SSA · graph-colouring · AMD64", "compiler"),
+    ("BTRE", "B+Tree Store", "Disk-backed storage engine", "C++20 · LRU pool · SQL · visualiser", "databases"),
     ("RGNK", "Ragnarok", "Sovereign personal AI agent", "local LLMs · zero trust · SQLCipher", "agent"),
     ("KVCH", "Kavach", "Coerced-payment defence", "Kotlin · on-device LLM · risk fusion", "shield"),
     ("VCTR", "Vectra", "Ledger reconciliation engine", "graph ML · SHAP · FastAPI", "ledger"),
@@ -863,6 +920,120 @@ def tombstone(i, t, h: dict | None) -> str:
 
 
 # ═════════════════════════════════════════════════════════════════════════════
+# 9. LIVE BUILD  (real code typed out + real commit feed)
+# ═════════════════════════════════════════════════════════════════════════════
+RUST_KW = {"fn", "let", "mut", "for", "in", "if", "else", "match", "return", "break", "continue", "impl", "pub", "self", "Self", "None", "Some", "as", "where", "use", "struct"}
+RUST_FN = {"l2_distance", "sort_by", "filter", "filter_map", "map", "collect", "get", "contains", "with_capacity", "iter", "all", "total_cmp", "push", "len", "new"}
+
+
+def highlight_rust(line: str) -> str:
+    out = []
+    for t in re.findall(r"//.*|\"[^\"]*\"|[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|\s+|.", line):
+        e = escape(t)
+        if t.startswith("//"):
+            out.append(f'<tspan fill="{GRY2}" font-style="italic">{e}</tspan>')
+        elif t in RUST_KW:
+            out.append(f'<tspan fill="{VIO}">{e}</tspan>')
+        elif re.fullmatch(r"[A-Z][A-Za-z0-9_]*", t):
+            out.append(f'<tspan fill="{AMB}">{e}</tspan>')
+        elif re.fullmatch(r"\d+(?:\.\d+)?", t):
+            out.append(f'<tspan fill="{UP}">{e}</tspan>')
+        elif t in RUST_FN:
+            out.append(f'<tspan fill="{BLU}">{e}</tspan>')
+        else:
+            out.append(f'<tspan fill="{WHT}">{e}</tspan>')
+    return "".join(out)
+
+
+def livebuild(d) -> str:
+    W, H = 1280, 640
+    code = d.get("snippet") or []
+    feed = d.get("feed") or []
+    css = """
+    @keyframes flow{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+    .feed{animation:flow 28s linear infinite}
+    """
+    b = [f'<rect width="{W}" height="{H}" rx="10" fill="{K0}"/>',
+         fbar(0, 0, W, "BLD <GO>   LIVE BUILD  ·  REAL SOURCE  ·  STRATA / strata-index / src / hnsw.rs", "RUST", h=36)]
+    ex, ey, ew = 0, 36, 820
+    b.append(f'<rect x="{ex}" y="{ey}" width="{ew}" height="{H - ey}" fill="{K1}"/>')
+    b.append(f'<rect x="{ex}" y="{ey}" width="{ew}" height="34" fill="{K2}"/>')
+    b.append(f'<rect x="{ex + 16}" y="{ey + 6}" width="150" height="28" fill="{K1}" stroke="{GRID2}"/>' + T(ex + 28, ey + 25, "hnsw.rs", size=12.5, fill=WHT) + f'<circle cx="{ex + 150}" cy="{ey + 20}" r="3.5" fill="{AMB}"/>')
+    lh = 20.5
+    n = max(1, len(code))
+    cycle, type_end = 16.0, 0.62
+    first_line = 185
+    for i, ln in enumerate(code):
+        y = ey + 66 + i * lh
+        t0, t1 = (i / n) * type_end, ((i + 1) / n) * type_end
+        width = 14 + len(ln) * 8.15
+        cid = f"cl{i}"
+        b.append(f'<clipPath id="{cid}"><rect x="{ex + 56}" y="{y - 15}" height="{lh}" width="0">'
+                 f'<animate attributeName="width" values="0;0;{width:.0f};{width:.0f};0" keyTimes="0;{t0:.3f};{t1:.3f};.94;1" dur="{cycle}s" repeatCount="indefinite"/></rect></clipPath>')
+        b.append(T(ex + 42, y, str(first_line + i), size=12, fill=GRY2, anchor="end"))
+        b.append(f'<text class="m" x="{ex + 56}" y="{y}" font-size="13.5" xml:space="preserve" clip-path="url(#{cid})">{highlight_rust(ln)}</text>')
+    ys = ";".join(f"{ey + 66 + i * lh - 14:.1f}" for i in range(n))
+    b.append(f'<rect x="{ex + 56}" width="8" height="17" fill="{AMB}" opacity=".9">'
+             f'<animate attributeName="y" values="{ys};{ys.split(";")[-1]}" keyTimes="{";".join(f"{(i / n) * type_end:.3f}" for i in range(n))};1" dur="{cycle}s" calcMode="discrete" repeatCount="indefinite"/>'
+             f'<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>')
+    b.append(f'<rect x="{ex}" y="{H - 28}" width="{ew}" height="28" fill="{AMB}"/>')
+    b.append(T(ex + 14, H - 10, "NORMAL", size=11.5, fill=K0, weight=600, ls=1) + T(ex + 96, H - 10, "strata-index · HNSW neighbour-selection heuristic", size=11.5, fill=K0))
+    b.append(T(ex + ew - 14, H - 10, "rust · utf-8 · LF", size=11.5, fill=K0, anchor="end"))
+    fx = ew
+    b.append(f'<line x1="{fx}" x2="{fx}" y1="36" y2="{H}" stroke="{GRID2}"/>')
+    b.append(T(fx + 22, 70, "COMMIT FEED", size=12, fill=AMB, ls=2.5, weight=600))
+    b.append(f'<circle cx="{fx + 152}" cy="66" r="4" fill="{UP}"/><circle cx="{fx + 152}" cy="66" r="4" fill="none" stroke="{UP}">'
+             f'<animate attributeName="r" values="4;14" dur="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.4s" repeatCount="indefinite"/></circle>')
+    b.append(T(fx + 166, 70, "LIVE", size=11, fill=UP, ls=2))
+    b.append(f'<defs><clipPath id="fd"><rect x="{fx}" y="88" width="{W - fx}" height="{H - 96}"/></clipPath>'
+             f'<linearGradient id="fdm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{K0}"/><stop offset=".14" stop-color="{K0}" stop-opacity="0"/><stop offset=".86" stop-color="{K0}" stop-opacity="0"/><stop offset="1" stop-color="{K0}"/></linearGradient></defs>')
+    rows = []
+    for k in range(2):
+        for j, f in enumerate(feed):
+            y = 116 + (k * len(feed) + j) * 60
+            msg = f["msg"][:44] + ("…" if len(f["msg"]) > 44 else "")
+            rows.append(T(fx + 22, y, f["sha"], size=12, fill=AMB, weight=600) + T(fx + 94, y, f["repo"][:16], size=12, fill=BLU)
+                        + T(W - 20, y, dt.date.fromisoformat(f["date"]).strftime("%d %b").upper(), size=11, fill=GRY2, anchor="end")
+                        + T(fx + 22, y + 22, msg, size=12, fill=WHT))
+    b.append(f'<g clip-path="url(#fd)"><g class="feed">{"".join(rows)}</g></g>')
+    b.append(f'<rect x="{fx + 1}" y="88" width="{W - fx - 2}" height="{H - 96}" fill="url(#fdm)"/>')
+    b.append(frame(W, H))
+    return svg(W, H, "".join(b), css, fonts=MONO, title="Live build: real Strata source typed out, with a feed of recent commits")
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# 10. MARQUEE (dual direction)
+# ═════════════════════════════════════════════════════════════════════════════
+def marquee(d) -> str:
+    W, H = 1280, 200
+    row1 = ["Rust", "C++", "Python", "Kotlin", "TypeScript", "C", "Dart"]
+    row2 = ["RAFT", "HNSW", "DISKANN", "TLA+", "SQLCIPHER", "ZERO TRUST", "SHAP", "PYBIND11", "SGP4", "ON-DEVICE LLMS", "B+ TREES", "LRU BUFFER POOLS", "GRAPH ML"]
+    css = """
+    @keyframes L{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes R{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+    .L{animation:L 30s linear infinite}.R{animation:R 40s linear infinite}
+    """
+
+    def row(items, y, cls, size, gap, star, fills, k_w):
+        x, parts = 0, []
+        for _ in range(2):
+            for k, it in enumerate(items):
+                parts.append(T(x, y, it, cls=cls, size=size, fill=fills[k % len(fills)], ls=(-1 if cls.startswith("s") else 2)))
+                x += len(it) * size * k_w + gap
+                parts.append(T(x - gap / 2, y - size * 0.28, star, size=size * 0.42, fill=AMB, anchor="middle"))
+        return "".join(parts)
+
+    b = [f'<rect width="{W}" height="{H}" rx="10" fill="{K0}"/>',
+         f'<defs><linearGradient id="ef" x1="0" x2="1"><stop offset="0" stop-color="{K0}"/><stop offset=".08" stop-color="{K0}" stop-opacity="0"/><stop offset=".92" stop-color="{K0}" stop-opacity="0"/><stop offset="1" stop-color="{K0}"/></linearGradient>'
+         f'<clipPath id="mq"><rect width="{W}" height="{H}" rx="10"/></clipPath></defs><g clip-path="url(#mq)">',
+         f'<g class="L">{row(row1 * 2, 98, "s i", 78, 70, "✦", [WHT, AMB], 0.42)}</g>',
+         f'<line x1="0" x2="{W}" y1="126" y2="126" stroke="{GRID2}"/>',
+         f'<g class="R">{row(row2, 168, "m", 20, 56, "◆", [GRY, WHT], 0.62)}</g>',
+         f'<rect width="{W}" height="{H}" fill="url(#ef)"/></g>', frame(W, H)]
+    return svg(W, H, "".join(b), css, title="Languages and techniques")
+
+
+# ═════════════════════════════════════════════════════════════════════════════
 def main():
     d = fetch_data()
     OUT.mkdir(exist_ok=True)
@@ -876,7 +1047,11 @@ def main():
     (OUT / "memo.svg").write_text(memo(d))
     (OUT / "allocation.svg").write_text(allocation(d))
     (OUT / "skyline.svg").write_text(skyline(d))
+    (OUT / "livebuild.svg").write_text(livebuild(d))
+    (OUT / "marquee.svg").write_text(marquee(d))
     (OUT / "tombs").mkdir(exist_ok=True)
+    for p_ in (OUT / "tombs").glob("*.svg"):
+        p_.unlink()
     for i, t in enumerate(TOMBS):
         repo = next((m[1] for m in HOLDINGS if m[0] == t[0]), t[1])
         (OUT / "tombs" / f"{t[0].lower()}.svg").write_text(tombstone(i, t, by_repo.get(repo)))

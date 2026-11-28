@@ -6,11 +6,13 @@
   <a href="https://github.com/IshanGite?tab=repositories"><img src="https://img.shields.io/badge/FULL%20BOOK-000000?style=for-the-badge&logo=github&logoColor=ffa028" alt="All repositories"></a>
 </p>
 
+<a href="https://github.com/IshanGite/Strata"><img src="assets/livebuild.svg" width="100%" alt="Live build: real Strata source code typed out, with a live feed of recent commits"></a>
+
 <p align="center"><sub><b>RECENT TRANSACTIONS</b> &nbsp;·&nbsp; click a tombstone to open the repo</sub></p>
 
 <p align="center">
 <a href="https://github.com/IshanGite/Strata"><img src="assets/tombs/strt.svg" width="32.5%" alt="Deal tombstone: Strata"></a>
-<a href="https://github.com/IshanGite/Tungsten-CC"><img src="assets/tombs/tung.svg" width="32.5%" alt="Deal tombstone: Tungsten-CC"></a>
+<a href="https://github.com/IshanGite/B-TreeStorageSystem"><img src="assets/tombs/btre.svg" width="32.5%" alt="Deal tombstone: B+Tree Store"></a>
 <a href="https://github.com/IshanGite/Ragnarok"><img src="assets/tombs/rgnk.svg" width="32.5%" alt="Deal tombstone: Ragnarok"></a>
 <a href="https://github.com/IshanGite/Kavach"><img src="assets/tombs/kvch.svg" width="32.5%" alt="Deal tombstone: Kavach"></a>
 <a href="https://github.com/IshanGite/Vectra"><img src="assets/tombs/vctr.svg" width="32.5%" alt="Deal tombstone: Vectra"></a>
@@ -30,7 +32,7 @@
 <a href="https://github.com/IshanGite/Axiom-FSM"><img src="assets/rows/axfm.svg" width="100%" alt="AXFM · Axiom-FSM: state-machine compiler + visual automata debugger"></a>
 <a href="https://github.com/IshanGite/Spatio-Temporal-Tumour-Detection"><img src="assets/rows/tmrs.svg" width="100%" alt="TMRS · Tumour-ST: tumour progression as a spatio-temporal trajectory"></a>
 
-<br>
+<img src="assets/marquee.svg" width="100%" alt="Languages and techniques">
 
 <img src="assets/memo.svg" width="100%" alt="Confidential information memorandum: investment highlights, thesis, operating metrics, key risks">
 
