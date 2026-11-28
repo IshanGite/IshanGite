@@ -445,7 +445,7 @@ def motif_kavach():
     # live call chip
     out.append(f'<rect x="{px + 14}" y="{py + 24}" width="{pw - 28}" height="22" rx="11" fill="{PINK}" fill-opacity=".14" stroke="{PINK}" stroke-opacity=".5"/>')
     out.append(f'<circle cx="{px + 28}" cy="{py + 35}" r="3.5" fill="{PINK}"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>')
-    out.append(T(px + 38, py + 39, "UNKNOWN CALL 04:12", size=9.5, fill=PINK, ls=.5))
+    out.append(T(px + 37, py + 39, "LIVE CALL 04:12", size=9.5, fill=PINK, ls=.3))
     # risk gauge
     gx, gy, r = MX, py + 130, 44
     out.append(f'<path d="M{gx - r},{gy} A{r},{r} 0 0 1 {gx + r},{gy}" fill="none" stroke="{LINE2}" stroke-width="8" stroke-linecap="round"/>')
