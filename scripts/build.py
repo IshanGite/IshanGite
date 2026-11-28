@@ -291,10 +291,14 @@ def terminal(d: dict) -> str:
     @keyframes blink{50%{opacity:0}}
     @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
     .tape{animation:tape 40s linear infinite}
-    .line{stroke-dasharray:3000;animation:draw 2.6s cubic-bezier(.6,0,.2,1) .4s both}
-    .area{animation:fade 1.2s ease 1.8s both}
+    .line{stroke-dasharray:3000;animation:draw 2.6s cubic-bezier(.6,0,.2,1) 2.7s both}
+    .area{animation:fade 1.2s ease 4.2s both}
     .vol{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
-    .r1{animation:rise .7s ease .2s both}.r2{animation:rise .7s ease .45s both}.r3{animation:rise .7s ease .7s both}.r4{animation:rise .7s ease .95s both}
+    .r1{animation:rise .7s ease 2.5s both}.r2{animation:rise .7s ease 2.75s both}.r3{animation:rise .7s ease 3s both}.r4{animation:rise .7s ease 3.25s both}
+    @keyframes boot{0%,88%{opacity:1}100%{opacity:0;visibility:hidden}}
+    .boot{animation:boot 2.6s linear both}
+    @keyframes ln{from{opacity:0}to{opacity:1}}
+    .bl{animation:ln .01s linear both}
     .cur{animation:blink 1s steps(1) infinite}
     """
     b = [f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="10"/></clipPath>'
@@ -393,7 +397,7 @@ def terminal(d: dict) -> str:
             continue
         h_ = max(2, (vh - 18) * w_ / vmax)
         col = UP if i == 0 or w_ >= weeks[i - 1] else DN
-        b.append(f'<rect class="vol" style="animation-delay:{0.8 + i * 0.02:.2f}s" x="{X(i) - bw / 2:.1f}" y="{vy0 + vh - h_:.1f}" width="{bw:.1f}" height="{h_:.1f}" fill="{col}" opacity=".85"/>')
+        b.append(f'<rect class="vol" style="animation-delay:{3.1 + i * 0.02:.2f}s" x="{X(i) - bw / 2:.1f}" y="{vy0 + vh - h_:.1f}" width="{bw:.1f}" height="{h_:.1f}" fill="{col}" opacity=".85"/>')
     b.append(f'<line x1="{px0}" x2="{px1}" y1="{vy0 + vh}" y2="{vy0 + vh}" stroke="{GRID2}"/>')
 
     # DES strip
@@ -421,6 +425,16 @@ def terminal(d: dict) -> str:
     b.append(f'<rect x="212" y="{H - 31}" width="44" height="20" fill="{AMB}"/>' + T(234, H - 16, "GO", size=12, fill=K0, anchor="middle", weight=600))
     b.append(f'<rect class="cur" x="266" y="{H - 31}" width="9" height="20" fill="{AMB}"/>')
     b.append(T(W - 20, H - 16, f"DATA AS OF {d['updated']} · SOURCE: GITHUB API · REFRESHED DAILY", size=11, fill=GRY2, anchor="end", ls=1))
+
+    # boot sequence overlay (fades out after ~2.4s)
+    lines = [("IGTE TERMINAL  v" + d["updated"].replace("-", "."), WHT), ("AUTHENTICATING ............................ OK", UP),
+             ("CONNECTING FEED  api.github.com ............ OK", UP), (f"LOADING 52W SERIES ........................ {len(d['days'])} PTS", UP),
+             (f"LOADING BOOK ............................... {len(d['holdings'])} POSITIONS", UP), ("STREAMING ▸", AMB)]
+    ov = [f'<g class="boot"><rect width="{W}" height="{H}" fill="{K0}"/>']
+    for i, (ln, col) in enumerate(lines):
+        ov.append(f'<g class="bl" style="animation-delay:{.15 + i * .32:.2f}s">{T(60, 260 + i * 34, ln, size=17, fill=col, ls=.5)}</g>')
+    ov.append(f'<rect class="cur" x="196" y="{260 + 5 * 34 - 15}" width="10" height="20" fill="{AMB}"/></g>')
+    b.append("".join(ov))
     b.append(f'<rect width="{W}" height="{H}" fill="url(#scan)"/>')
     b.append("</g>" + frame(W, H))
     return svg(W, H, "".join(b), css, title="Ishan Gite: fintech, AI and infrastructure")
@@ -675,6 +689,179 @@ def footer(d) -> str:
     return svg(W, H, "".join(b), css, title="the next system starts tomorrow.")
 
 
+
+# ═════════════════════════════════════════════════════════════════════════════
+# 7. 3D ISOMETRIC ACTIVITY SURFACE
+# ═════════════════════════════════════════════════════════════════════════════
+def skyline(d) -> str:
+    W, H = 1280, 640
+    st = activity_stats(d["days"])
+    days = d["days"]
+    css = """
+    @keyframes rise{from{transform:scaleY(.02);opacity:.2}to{transform:scaleY(1);opacity:1}}
+    .bar{transform-box:fill-box;transform-origin:50% 100%;animation:rise .9s cubic-bezier(.2,.9,.2,1) both}
+    @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+    .peak{animation:pulse 1.6s ease-in-out infinite}
+    @keyframes sweep{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
+    .sweep{animation:sweep 7s cubic-bezier(.6,0,.4,1) 2s infinite}
+    """
+    a, bb = 18.5, 9.2          # isometric half-width / half-height of a tile
+    ox, oy = 262, 196          # origin of week 0, Sunday
+    maxh = 210
+    mx = max([c for _, c in days] + [1])
+    first = dt.date.fromisoformat(days[0][0]) if days else dt.date.today()
+    sunday = first - dt.timedelta(days=(first.weekday() + 1) % 7)
+    cells = []
+    for date, c in days:
+        dd = dt.date.fromisoformat(date)
+        cells.append(((dd - sunday).days // 7, (dd.weekday() + 1) % 7, c, date))
+    cells.sort(key=lambda t: (t[0] + t[1], t[1]))  # painter's order: back to front
+
+    def shade(hexc, f):
+        r, g, b_ = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
+        return "#%02x%02x%02x" % (int(r * f), int(g * f), int(b_ * f))
+
+    b = [f'<defs><clipPath id="sc"><rect width="{W}" height="{H}" rx="10"/></clipPath>'
+         f'<radialGradient id="floor" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#0d1a12"/><stop offset="1" stop-color="{K0}"/></radialGradient>'
+         f'<linearGradient id="sw2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+         f'<g clip-path="url(#sc)"><rect width="{W}" height="{H}" fill="url(#floor)"/>',
+         fbar(0, 0, W, "SURF <GO>   3D ACTIVITY SURFACE  ·  DAILY CONTRIBUTIONS  ·  52W",
+              f"{st['total']} TOTAL  ·  PEAK {st['best_day'][1]}", h=36)]
+    # floor grid (diamond outline)
+    ncol = max(c[0] for c in cells) + 1 if cells else 53
+    corners = [(0, 0), (ncol, 0), (ncol, 7), (0, 7)]
+    P = lambda col, row: (ox + (col - row) * a + row * 0, oy + (col + row) * bb)
+    # use a skewed projection: weeks run right-down, weekdays run left-down
+    def proj(col, row):
+        return ox + col * a - row * a * 0.9 + 30, oy + col * bb * 0.62 + row * bb * 1.55
+    pts = " ".join(f"{proj(c, r)[0]:.1f},{proj(c, r)[1]:.1f}" for c, r in corners)
+    b.append(f'<polygon points="{pts}" fill="#070b09" stroke="{GRID2}"/>')
+    for c in range(0, ncol + 1, 4):
+        x1, y1 = proj(c, 0)
+        x2, y2 = proj(c, 7)
+        b.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{GRID}" />')
+    peak = st["best_day"]
+    for col, row, c, date in cells:
+        x, y = proj(col, row)
+        # tile corners (top face at height h)
+        dx1, dy1 = a, bb * 0.62           # +1 week
+        dx2, dy2 = -a * 0.9, bb * 1.55     # +1 weekday
+        h = 0 if c == 0 else 6 + (maxh - 6) * math.log1p(c) / math.log1p(mx)
+        if c == 0:
+            col_top = "#141b17"
+        else:
+            t = math.log1p(c) / math.log1p(mx)
+            col_top = AMB if t > .82 else (UP if t > .45 else "#1f9e57")
+        g = 0.86
+        p0 = (x, y)
+        p1 = (x + dx1 * g, y + dy1 * g)
+        p3 = (x + dx2 * g, y + dy2 * g)
+        p2 = (x + (dx1 + dx2) * g, y + (dy1 + dy2) * g)
+        top = [(px, py - h) for px, py in (p0, p1, p2, p3)]
+        poly = lambda ps: " ".join(f"{px:.1f},{py:.1f}" for px, py in ps)
+        if h == 0:
+            b.append(f'<polygon points="{poly(top)}" fill="{col_top}"/>')
+            continue
+        left = [p3, p2, (p2[0], p2[1] - h), (p3[0], p3[1] - h)]
+        right = [p2, p1, (p1[0], p1[1] - h), (p2[0], p2[1] - h)]
+        delay = 0.3 + col * 0.03
+        b.append(f'<g class="bar" style="animation-delay:{delay:.2f}s"><title>{date}: {c}</title>'
+                 f'<polygon points="{poly(left)}" fill="{shade(col_top, .45)}"/>'
+                 f'<polygon points="{poly(right)}" fill="{shade(col_top, .7)}"/>'
+                 f'<polygon points="{poly(top)}" fill="{col_top}"/></g>')
+        if date == peak[0]:
+            tx, ty = top[0][0] + 6, top[0][1] - 18
+            b.append(f'<g class="peak"><line x1="{tx - 6:.1f}" y1="{ty + 12:.1f}" x2="{tx - 50:.1f}" y2="{ty - 30:.1f}" stroke="{AMB}"/>'
+                     f'<rect x="{tx - 220:.1f}" y="{ty - 48:.1f}" width="170" height="26" fill="{K0}" stroke="{AMB}"/></g>'
+                     + T(tx - 135, ty - 30, f"PEAK {c} · {dt.date.fromisoformat(date).strftime('%d %b').upper()}", size=12, fill=AMB, weight=600, anchor="middle"))
+    # month labels along the front edge
+    for col_i in range(ncol):
+        dd = sunday + dt.timedelta(days=col_i * 7)
+        if dd.day <= 7:
+            x, y = proj(col_i, 7)
+            b.append(T(x - 6, y + 22, dd.strftime("%b").upper(), size=10.5, fill=GRY2, ls=1))
+    b.append(f'<rect class="sweep" x="0" y="36" width="260" height="{H}" fill="url(#sw2)" transform="skewX(-18)"/>')
+    # stats
+    items = [("CONTRIBUTIONS", money(st["total"]), UP), ("ACTIVE DAYS", str(st["active_days"]), WHT),
+             ("BEST WEEK", money(st["best_week"]), WHT), ("LONGEST STREAK", f"{st['longest']}D", WHT), ("CURRENT STREAK", f"{st['streak']}D", WHT)]
+    for i, (k, v, col) in enumerate(items):
+        x = 44
+        y = 96 + i * 58
+        b.append(T(x, y, k, size=10.5, fill=GRY2, ls=2) + T(x, y + 28, v, size=24, fill=col, weight=600))
+    b.append("</g>" + frame(W, H))
+    return svg(W, H, "".join(b), css, fonts=MONO, title="3D isometric surface of daily contributions")
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# 8. DEAL TOMBSTONES (lucite blocks, one clickable SVG each)
+# ═════════════════════════════════════════════════════════════════════════════
+TOMBS = [
+    ("STRT", "Strata", "Distributed vector database", "Rust · Raft · DiskANN · TLA+", "databases"),
+    ("TUNG", "Tungsten-CC", "Optimising C compiler", "SSA · graph-colouring · AMD64", "compiler"),
+    ("RGNK", "Ragnarok", "Sovereign personal AI agent", "local LLMs · zero trust · SQLCipher", "agent"),
+    ("KVCH", "Kavach", "Coerced-payment defence", "Kotlin · on-device LLM · risk fusion", "shield"),
+    ("VCTR", "Vectra", "Ledger reconciliation engine", "graph ML · SHAP · FastAPI", "ledger"),
+    ("QSAR", "Quasar", "Orbital compute scheduler", "SEI physics · rainflow · SGP4", "orbit"),
+]
+
+
+def emblem(kind, cx, cy, col):
+    if kind == "databases":
+        return "".join(f'<ellipse cx="{cx}" cy="{cy - 14 + i * 12}" rx="22" ry="7" fill="none" stroke="{col}" stroke-width="2"/>' for i in range(3)) + \
+            f'<line x1="{cx - 22}" y1="{cy - 14}" x2="{cx - 22}" y2="{cy + 10}" stroke="{col}" stroke-width="2"/><line x1="{cx + 22}" y1="{cy - 14}" x2="{cx + 22}" y2="{cy + 10}" stroke="{col}" stroke-width="2"/>'
+    if kind == "compiler":
+        return f'<path d="M{cx - 24},{cy - 16} l-10,16 l10,16 M{cx + 24},{cy - 16} l10,16 l-10,16 M{cx + 8},{cy - 20} l-16,40" fill="none" stroke="{col}" stroke-width="2.4"/>'
+    if kind == "agent":
+        return f'<path d="M{cx},{cy - 26} l22,9 v14 c0,14 -10,22 -22,27 c-12,-5 -22,-13 -22,-27 v-14z" fill="none" stroke="{col}" stroke-width="2.2"/><circle cx="{cx}" cy="{cy}" r="6" fill="{col}"/>'
+    if kind == "shield":
+        return f'<circle cx="{cx}" cy="{cy}" r="24" fill="none" stroke="{col}" stroke-width="2"/><circle cx="{cx}" cy="{cy}" r="10" fill="none" stroke="{col}" stroke-width="2"/><circle cx="{cx}" cy="{cy}" r="3.5" fill="{col}"/>'
+    if kind == "ledger":
+        return "".join(f'<rect x="{cx - 24 + i * 17}" y="{cy + 18 - h}" width="11" height="{h}" fill="{col}" opacity="{.5 + i * .17}"/>' for i, h in enumerate([16, 28, 40])) + \
+            f'<path d="M{cx - 28},{cy + 22} h56" stroke="{col}" stroke-width="2"/>'
+    return f'<circle cx="{cx}" cy="{cy}" r="10" fill="{col}"/><ellipse cx="{cx}" cy="{cy}" rx="30" ry="11" fill="none" stroke="{col}" stroke-width="2" transform="rotate(-20 {cx} {cy})"/>'
+
+
+def tombstone(i, t, h: dict | None) -> str:
+    W, H = 420, 520
+    tick, name, what, stack, kind = t
+    css = """
+    @keyframes sheen{0%{transform:translateX(-260px) skewX(-20deg)}55%,100%{transform:translateX(620px) skewX(-20deg)}}
+    .sheen{animation:sheen 5.5s cubic-bezier(.6,0,.3,1) infinite}
+    @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .up{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+    """
+    size = f"{h['size_kb'] / 1024:,.1f} MB" if h and h["size_kb"] >= 1024 else (f"{h['size_kb']:,} KB" if h else "")
+    when = dt.date.fromisoformat(h["pushed"]).strftime("%B %Y").upper() if h else ""
+    b = [f'<defs><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2330"/><stop offset=".45" stop-color="#0b0f16"/><stop offset="1" stop-color="#05070a"/></linearGradient>'
+         f'<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".3" stop-color="#ffffff" stop-opacity=".08"/><stop offset=".75" stop-color="{AMB}" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity=".35"/></linearGradient>'
+         f'<linearGradient id="shn" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+         f'<clipPath id="tc"><rect x="14" y="14" width="{W - 28}" height="{H - 28}" rx="14"/></clipPath></defs>']
+    # block with depth
+    b.append(f'<rect x="20" y="22" width="{W - 28}" height="{H - 28}" rx="14" fill="#000" opacity=".6"/>')
+    b.append(f'<rect x="14" y="14" width="{W - 28}" height="{H - 28}" rx="14" fill="url(#glass)"/>')
+    b.append(f'<g clip-path="url(#tc)"><rect class="sheen" x="0" y="0" width="140" height="{H}" fill="url(#shn)"/>'
+             f'<rect x="14" y="14" width="{W - 28}" height="70" fill="#ffffff" opacity=".025"/></g>')
+    b.append(f'<rect x="14.5" y="14.5" width="{W - 29}" height="{H - 29}" rx="14" fill="none" stroke="url(#edge)" stroke-width="1.5"/>')
+    b.append(f'<rect x="30" y="30" width="{W - 60}" height="{H - 60}" rx="8" fill="none" stroke="#ffffff" stroke-opacity=".06"/>')
+    cx = W / 2
+    g = [f'<g class="up" style="animation-delay:{.1 + i * .12:.2f}s">']
+    g.append(T(cx, 66, "IGTE", size=13, fill=AMB, anchor="middle", weight=600, ls=5))
+    g.append(T(cx, 86, "has completed the build of", cls="s i", size=17, fill=GRY, anchor="middle"))
+    g.append(emblem(kind, cx, 150, AMB))
+    g.append(T(cx, 236, name, cls="s", size=48, fill=WHT, anchor="middle", ls=-.5))
+    g.append(T(cx, 266, what, size=13, fill=WHT, anchor="middle", ls=.5))
+    g.append(T(cx, 288, stack, size=11.5, fill=GRY, anchor="middle"))
+    g.append(f'<line x1="{cx - 60}" x2="{cx + 60}" y1="316" y2="316" stroke="{AMB}" stroke-opacity=".6"/>')
+    g.append(T(cx, 356, size, cls="s", size=40, fill=AMB, anchor="middle"))
+    g.append(T(cx, 380, "OF SOURCE", size=10.5, fill=GRY2, anchor="middle", ls=3))
+    g.append(f'<line x1="44" x2="{W - 44}" y1="420" y2="420" stroke="#ffffff" stroke-opacity=".08"/>')
+    g.append(T(cx, 446, f"{tick}  ·  {h['commits52w'] if h else 0} COMMITS 52W", size=11, fill=GRY, anchor="middle", ls=2))
+    g.append(T(cx, 470, when, size=11.5, fill=WHT, anchor="middle", ls=3, weight=600))
+    g.append("</g>")
+    b.append("".join(g))
+    return svg(W, H, "".join(b), css, title=f"Deal tombstone: {name}, {what}")
+
+
 # ═════════════════════════════════════════════════════════════════════════════
 def main():
     d = fetch_data()
@@ -688,7 +875,11 @@ def main():
             (OUT / "rows" / f"{meta[0].lower()}.svg").write_text(holdings_row(i, meta, by_repo[meta[1]]))
     (OUT / "memo.svg").write_text(memo(d))
     (OUT / "allocation.svg").write_text(allocation(d))
-    (OUT / "activity.svg").write_text(activity(d))
+    (OUT / "skyline.svg").write_text(skyline(d))
+    (OUT / "tombs").mkdir(exist_ok=True)
+    for i, t in enumerate(TOMBS):
+        repo = next((m[1] for m in HOLDINGS if m[0] == t[0]), t[1])
+        (OUT / "tombs" / f"{t[0].lower()}.svg").write_text(tombstone(i, t, by_repo.get(repo)))
     (OUT / "footer.svg").write_text(footer(d))
     print(json.dumps({p.relative_to(OUT).as_posix(): p.stat().st_size for p in sorted(OUT.rglob("*.svg"))}, indent=1))
 

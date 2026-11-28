@@ -6,6 +6,17 @@
   <a href="https://github.com/IshanGite?tab=repositories"><img src="https://img.shields.io/badge/FULL%20BOOK-000000?style=for-the-badge&logo=github&logoColor=ffa028" alt="All repositories"></a>
 </p>
 
+<p align="center"><sub><b>RECENT TRANSACTIONS</b> &nbsp;·&nbsp; click a tombstone to open the repo</sub></p>
+
+<p align="center">
+<a href="https://github.com/IshanGite/Strata"><img src="assets/tombs/strt.svg" width="32.5%" alt="Deal tombstone: Strata"></a>
+<a href="https://github.com/IshanGite/Tungsten-CC"><img src="assets/tombs/tung.svg" width="32.5%" alt="Deal tombstone: Tungsten-CC"></a>
+<a href="https://github.com/IshanGite/Ragnarok"><img src="assets/tombs/rgnk.svg" width="32.5%" alt="Deal tombstone: Ragnarok"></a>
+<a href="https://github.com/IshanGite/Kavach"><img src="assets/tombs/kvch.svg" width="32.5%" alt="Deal tombstone: Kavach"></a>
+<a href="https://github.com/IshanGite/Vectra"><img src="assets/tombs/vctr.svg" width="32.5%" alt="Deal tombstone: Vectra"></a>
+<a href="https://github.com/IshanGite/Quasar-Compute"><img src="assets/tombs/qsar.svg" width="32.5%" alt="Deal tombstone: Quasar-Compute"></a>
+</p>
+
 <img src="assets/holdings.svg" width="100%" alt="Portfolio holdings">
 <a href="https://github.com/IshanGite/Strata"><img src="assets/rows/strt.svg" width="100%" alt="STRT · Strata: distributed vector DB in Rust · Raft · DiskANN · TLA+"></a>
 <a href="https://github.com/IshanGite/Tungsten-CC"><img src="assets/rows/tung.svg" width="100%" alt="TUNG · Tungsten-CC: C compiler · SSA · graph-colouring regalloc · AMD64"></a>
@@ -29,7 +40,7 @@
 
 <br>
 
-<img src="assets/activity.svg" width="100%" alt="Daily contribution heatmap">
+<img src="assets/skyline.svg" width="100%" alt="3D isometric surface of daily contributions">
 
 <details>
 <summary><b>OFF-BOOK POSITIONS</b> &nbsp;·&nbsp; collaborations & experiments</summary>
