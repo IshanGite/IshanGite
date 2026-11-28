@@ -585,7 +585,8 @@ def allocation(d) -> str:
         b.append(f'<rect x="{lx}" y="{y - 12}" width="12" height="12" fill="{col}"/>')
         b.append(T(lx + 24, y, name, cls="s", size=24, fill=WHT))
         b.append(T(lx + 330, y, f"{100 * len(repos) / total:.0f}%", size=16, fill=WHT, anchor="end", weight=600))
-        b.append(T(lx + 24, y + 19, " · ".join(r.split("-")[0] for r in repos)[:44], size=10.5, fill=GRY2))
+        short = {"B-TreeStorageSystem": "B+Tree", "Spatio-Temporal-Tumour-Detection": "Tumour-ST", "LLM--HARNESS": "LLM-Harness", "Quasar-Compute": "Quasar"}
+        b.append(T(lx + 24, y + 19, " · ".join(short.get(r, r) for r in repos)[:56], size=10.5, fill=GRY2))
     ex = 820
     b.append(f'<line x1="{ex - 30}" x2="{ex - 30}" y1="70" y2="{H - 30}" stroke="{GRID}"/>')
     b.append(T(ex, ly, "LANGUAGE EXPOSURE", size=11.5, fill=GRY2, ls=2) + T(W - 40, ly, "REPOS", size=11.5, fill=GRY2, ls=2, anchor="end"))
