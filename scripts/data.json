@@ -29,6 +29,42 @@
  ],
  "feed": [
   {
+   "repo": "Thanatos",
+   "sha": "6d3d736",
+   "date": "2026-12-06",
+   "msg": "feat(swarm): ARCHITECT is now real MCTS (UCT) and CHRONICLE adds"
+  },
+  {
+   "repo": "Thanatos",
+   "sha": "69ebc05",
+   "date": "2026-12-06",
+   "msg": "docs: link the live in-browser playground"
+  },
+  {
+   "repo": "Thanatos",
+   "sha": "edda364",
+   "date": "2026-12-06",
+   "msg": "feat(lab-ui): calm, plain-English site with a usable in-browser "
+  },
+  {
+   "repo": "Thanatos",
+   "sha": "8738de8",
+   "date": "2026-12-06",
+   "msg": "feat(stats): anytime-valid confidence sequence for proportions ("
+  },
+  {
+   "repo": "Thanatos",
+   "sha": "9f8b569",
+   "date": "2026-12-06",
+   "msg": "feat(lab): RFC 9162-style Merkle transparency log (inclusion + c"
+  },
+  {
+   "repo": "Thanatos",
+   "sha": "f64906c",
+   "date": "2026-12-06",
+   "msg": "fix(llm): Ollama num_ctx 8192 + repeat_penalty (default 4096 con"
+  },
+  {
    "repo": "Ragnarok",
    "sha": "98cd13d",
    "date": "2026-10-26",
@@ -45,77 +81,13 @@
    "sha": "aef8966",
    "date": "2026-10-26",
    "msg": "fix(digest): loosen topic-merge thresholds (13/15 same-topic pai"
-  },
-  {
-   "repo": "Ragnarok",
-   "sha": "d10db64",
-   "date": "2026-10-26",
-   "msg": "feat(memory): relational memory (people and handles, joined only"
-  },
-  {
-   "repo": "Ragnarok",
-   "sha": "5ed3930",
-   "date": "2026-10-26",
-   "msg": "feat(graph): Flow view - the agents of Ragnarok with statuses, h"
-  },
-  {
-   "repo": "Ragnarok",
-   "sha": "ada3acb",
-   "date": "2026-10-26",
-   "msg": "feat(graph): observatory upgrade - pipeline ring, live path repl"
-  },
-  {
-   "repo": "EyesUp",
-   "sha": "879c5cf",
-   "date": "2026-09-06",
-   "msg": "merge(ui): gold-on-black theme"
-  },
-  {
-   "repo": "EyesUp",
-   "sha": "1555b16",
-   "date": "2026-09-06",
-   "msg": "feat(ui): gold on black - one thing on screen is gold, and it is"
-  },
-  {
-   "repo": "Spatio-Temporal-Tumour-Detection",
-   "sha": "56e0a28",
-   "date": "2026-09-01",
-   "msg": "Update README.md"
   }
  ],
  "created": "2024-11-10",
- "repos": 19,
+ "repos": 20,
  "followers": 14,
- "contributions": 262,
+ "contributions": 290,
  "days": [
-  [
-   "2025-11-30",
-   0
-  ],
-  [
-   "2025-12-01",
-   0
-  ],
-  [
-   "2025-12-02",
-   0
-  ],
-  [
-   "2025-12-03",
-   0
-  ],
-  [
-   "2025-12-04",
-   0
-  ],
-  [
-   "2025-12-05",
-   0
-  ],
-  [
-   "2025-12-06",
-   0
-  ],
   [
    "2025-12-07",
    0
@@ -1571,15 +1543,20 @@
   [
    "2026-12-05",
    0
+  ],
+  [
+   "2026-12-06",
+   28
   ]
  ],
  "languages": {
-  "Python": 4,
+  "Python": 5,
   "C": 2,
   "Kotlin": 2,
   "Ragel": 1,
   "C++": 1,
   "Rust": 1,
+  "JavaScript": 1,
   "TypeScript": 1
  },
  "holdings": [
@@ -1706,5 +1683,5 @@
    "commits52w": 5
   }
  ],
- "updated": "2026-12-05"
+ "updated": "2026-12-06"
 }
