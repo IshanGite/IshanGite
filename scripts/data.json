@@ -30,39 +30,39 @@
  "feed": [
   {
    "repo": "Thanatos",
-   "sha": "6d3d736",
-   "date": "2026-12-06",
-   "msg": "feat(swarm): ARCHITECT is now real MCTS (UCT) and CHRONICLE adds"
+   "sha": "c096816",
+   "date": "2026-12-07",
+   "msg": "data: complete central 3x3 on gpt-oss-120b (72 real runs); block"
   },
   {
    "repo": "Thanatos",
-   "sha": "69ebc05",
+   "sha": "beba37f",
    "date": "2026-12-06",
-   "msg": "docs: link the live in-browser playground"
+   "msg": "data: first real-model run of the orchestrated research_desk (ge"
   },
   {
    "repo": "Thanatos",
-   "sha": "edda364",
+   "sha": "6f1b581",
    "date": "2026-12-06",
-   "msg": "feat(lab-ui): calm, plain-English site with a usable in-browser "
+   "msg": "test: exporter invariants (inclusion proof recomputes, desk/atte"
   },
   {
    "repo": "Thanatos",
-   "sha": "8738de8",
+   "sha": "b3f4f32",
    "date": "2026-12-06",
-   "msg": "feat(stats): anytime-valid confidence sequence for proportions ("
+   "msg": "chore: v0.3.0 changelog, version, docs index"
   },
   {
    "repo": "Thanatos",
-   "sha": "9f8b569",
+   "sha": "9f7474e",
    "date": "2026-12-06",
-   "msg": "feat(lab): RFC 9162-style Merkle transparency log (inclusion + c"
+   "msg": "prereg: log the reduced local desk run as a deviation before run"
   },
   {
    "repo": "Thanatos",
-   "sha": "f64906c",
+   "sha": "e6098f5",
    "date": "2026-12-06",
-   "msg": "fix(llm): Ollama num_ctx 8192 + repeat_penalty (default 4096 con"
+   "msg": "data: first real-model runs of the central comparison on real SE"
   },
   {
    "repo": "Ragnarok",
@@ -86,7 +86,7 @@
  "created": "2024-11-10",
  "repos": 20,
  "followers": 14,
- "contributions": 290,
+ "contributions": 313,
  "days": [
   [
    "2025-12-07",
@@ -1546,7 +1546,11 @@
   ],
   [
    "2026-12-06",
-   28
+   50
+  ],
+  [
+   "2026-12-07",
+   1
   ]
  ],
  "languages": {
@@ -1683,5 +1687,5 @@
    "commits52w": 5
   }
  ],
- "updated": "2026-12-06"
+ "updated": "2026-12-07"
 }
