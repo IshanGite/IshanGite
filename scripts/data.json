@@ -30,39 +30,39 @@
  "feed": [
   {
    "repo": "Thanatos",
-   "sha": "3e9eecb",
-   "date": "2026-12-10",
-   "msg": "feat: full local stack and live console, UI rework, final review"
+   "sha": "9026cc2",
+   "date": "2026-12-11",
+   "msg": "site: story mode (footnotes, ranges and long text fold until a s"
   },
   {
    "repo": "Thanatos",
-   "sha": "c096816",
-   "date": "2026-12-07",
-   "msg": "data: complete central 3x3 on gpt-oss-120b (72 real runs); block"
+   "sha": "514bd1f",
+   "date": "2026-12-11",
+   "msg": "site: ambient layer (pointer light, grain, vignette, scroll prog"
   },
   {
    "repo": "Thanatos",
-   "sha": "beba37f",
-   "date": "2026-12-06",
-   "msg": "data: first real-model run of the orchestrated research_desk (ge"
+   "sha": "b48d54a",
+   "date": "2026-12-11",
+   "msg": "site: 'Every prediction' section with all registered outcomes, t"
   },
   {
    "repo": "Thanatos",
-   "sha": "6f1b581",
-   "date": "2026-12-06",
-   "msg": "test: exporter invariants (inclusion proof recomputes, desk/atte"
+   "sha": "72c21e1",
+   "date": "2026-12-11",
+   "msg": "double-check: half-up rounding in Table IV, populations named fo"
   },
   {
    "repo": "Thanatos",
-   "sha": "b3f4f32",
-   "date": "2026-12-06",
-   "msg": "chore: v0.3.0 changelog, version, docs index"
+   "sha": "156dec5",
+   "date": "2026-12-11",
+   "msg": "review log: adaptive auditor and final state; refresh exported U"
   },
   {
    "repo": "Thanatos",
-   "sha": "9f7474e",
-   "date": "2026-12-06",
-   "msg": "prereg: log the reduced local desk run as a deviation before run"
+   "sha": "f1804c6",
+   "date": "2026-12-11",
+   "msg": "adaptive attacker (H21-H22) scored and logged: gemma H21 not sup"
   },
   {
    "repo": "Ragnarok",
@@ -86,7 +86,7 @@
  "created": "2024-11-10",
  "repos": 20,
  "followers": 15,
- "contributions": 314,
+ "contributions": 377,
  "days": [
   [
    "2025-12-07",
@@ -1563,6 +1563,10 @@
   [
    "2026-12-10",
    1
+  ],
+  [
+   "2026-12-11",
+   63
   ]
  ],
  "languages": {
@@ -1699,5 +1703,5 @@
    "commits52w": 5
   }
  ],
- "updated": "2026-12-10"
+ "updated": "2026-12-11"
 }
