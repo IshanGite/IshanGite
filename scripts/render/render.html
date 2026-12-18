@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>render</title>
+<style>@font-face{font-family:Sans;src:url(../fonts/instrument-sans-latin-500-normal.woff2);font-weight:500}</style><p id="s" style="font:500 20px Sans">working</p>
+<script type="module">
+// Draws every frame of one image and posts them to render.mjs.
+import { SILK, program, quad } from "./silk.js";
+import { terrain } from "./terrain.js";
+const job = await (await fetch("/job")).json();
+await document.fonts.load("500 100px Sans");
+const { w, h, frames } = job;
+const canvas = () => Object.assign(document.createElement("canvas"), { width: w, height: h });
+const c = canvas(), o = canvas(), x = o.getContext("2d");
+const text = (t, px, py, size, ls = -.02, fill = "#ecebea", align = "left") => { x.font = `500 ${size}px Sans`; x.letterSpacing = `${ls * size}px`; x.fillStyle = fill; x.textAlign = align; x.fillText(t, px, py); };
+const gl = c.getContext("webgl2", { preserveDrawingBuffer: true, antialias: true });
+
+function satin() {
+  const s = program(gl, SILK), u = s.u; quad(gl); gl.useProgram(s.p); gl.viewport(0, 0, w, h);
+  return a => {
+    gl.uniform2f(u.res, w, h); gl.uniform1f(u.a, a + job.start);
+    for (const k of ["dim", "hue", "fold", "shade"]) gl.uniform1f(u[k], job[k]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); return [];
+  };
+}
+const draw = job.kind === "terrain" ? await terrain(gl, w, h) : satin();
+for (let i = 0; i < frames; i++) {
+  const labels = draw(i / frames * Math.PI * 2);
+  x.clearRect(0, 0, w, h); x.save(); x.beginPath(); x.roundRect(0, 0, w, h, job.radius); x.clip(); x.drawImage(c, 0, 0);
+  // A dark glow first, so a highlight passing behind the letters never washes them out.
+  x.shadowColor = "#07080c"; x.shadowOffsetX = 4000;
+  for (const t of job.text) for (const b of [.5, .25, .25]) { x.shadowBlur = t.s * b; text(t.t, t.x - 4000, t.y, t.s, t.ls, "#000"); }
+  x.shadowColor = "transparent"; x.shadowOffsetX = 0;
+  for (const t of [...labels, ...job.text]) text(t.t, t.x, t.y, t.s, t.ls, t.f, t.a);
+  x.restore();
+  const b = await new Promise(r => o.toBlob(r, "image/png"));
+  await fetch("/frame/" + i, { method: "POST", body: b });
+}
+await fetch("/done", { method: "POST" }); document.getElementById("s").textContent = "done";
+</script>

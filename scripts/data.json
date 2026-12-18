@@ -1,32 +1,4 @@
 {
- "snippet": [
-  "    fn select_neighbours_heuristic(",
-  "        &self,",
-  "        query: &[f32],",
-  "        candidates: impl Iterator<Item = u64>,",
-  "        m_max: usize,",
-  "    ) -> Vec<u64> {",
-  "        let mut sorted: Vec<(f32, u64)> = candidates",
-  "            .filter(|id| !self.tombstones.contains(id))",
-  "            .filter_map(|id| {",
-  "                self.nodes",
-  "                    .get(&id)",
-  "                    .map(|n| (l2_distance(query, &n.vector), id))",
-  "            })",
-  "            .collect();",
-  "        sorted.sort_by(|a, b| a.0.total_cmp(&b.0));",
-  "",
-  "        let mut result: Vec<u64> = Vec::with_capacity(m_max);",
-  "        let mut discarded: Vec<u64> = Vec::new();",
-  "",
-  "        for &(dist_eq, cand_id) in &sorted {",
-  "            if result.len() >= m_max {",
-  "                break;",
-  "            }",
-  "            let cand_vec = match self.nodes.get(&cand_id) {",
-  "                Some(n) => &n.vector,",
-  "                None => continue,"
- ],
  "feed": [
   {
    "repo": "Thanatos",
@@ -47,40 +19,40 @@
    "msg": "Describe the forward test and its rehearsal"
   },
   {
-   "repo": "trapdoor-marks",
-   "sha": "c3d8da2",
-   "date": "2026-12-18",
-   "msg": "Freeze and score both loan models and fund rankings; draft the F"
-  },
-  {
    "repo": "Thanatos",
    "sha": "9026cc2",
    "date": "2026-12-11",
-   "msg": "site: story mode (footnotes, ranges and long text fold until a s"
-  },
-  {
-   "repo": "Thanatos",
-   "sha": "514bd1f",
-   "date": "2026-12-11",
-   "msg": "site: ambient layer (pointer light, grain, vignette, scroll prog"
+   "msg": "site: story mode (footnotes, ranges and long text fold until a section's details are opened, D for all), cinematic layer"
   },
   {
    "repo": "Ragnarok",
    "sha": "98cd13d",
    "date": "2026-10-26",
-   "msg": "fix(agent): connection questions answered from the real connecto"
+   "msg": "fix(agent): connection questions answered from the real connector state by code; sends to apps with no connector (WhatsA"
   },
   {
    "repo": "Ragnarok",
    "sha": "28924e8",
    "date": "2026-10-26",
-   "msg": "fix(ui): small windows - compact header, scrolling graph bar and"
+   "msg": "fix(ui): small windows - compact header, scrolling graph bar and legend, one-line hand-off strip, tall Flow layout; noth"
   },
   {
-   "repo": "Ragnarok",
-   "sha": "aef8966",
-   "date": "2026-10-26",
-   "msg": "fix(digest): loosen topic-merge thresholds (13/15 same-topic pai"
+   "repo": "EyesUp",
+   "sha": "879c5cf",
+   "date": "2026-09-06",
+   "msg": "merge(ui): gold-on-black theme"
+  },
+  {
+   "repo": "EyesUp",
+   "sha": "1555b16",
+   "date": "2026-09-06",
+   "msg": "feat(ui): gold on black - one thing on screen is gold, and it is the answer"
+  },
+  {
+   "repo": "Strata",
+   "sha": "d3e1903",
+   "date": "2026-08-21",
+   "msg": "Release v0.1.0: Complete Enterprise Vector DB Architecture"
   }
  ],
  "created": "2024-11-10",
@@ -1579,129 +1551,5 @@
   "JavaScript": 1,
   "TypeScript": 1
  },
- "holdings": [
-  {
-   "repo": "Strata",
-   "size_kb": 4184,
-   "pushed": "2026-11-28",
-   "stars": 1,
-   "languages": {
-    "Rust": 435160
-   },
-   "commits52w": 6
-  },
-  {
-   "repo": "Tungsten-CC",
-   "size_kb": 47,
-   "pushed": "2026-11-28",
-   "stars": 0,
-   "languages": {
-    "C": 182676,
-    "Python": 2046
-   },
-   "commits52w": 3
-  },
-  {
-   "repo": "Ragnarok",
-   "size_kb": 1782,
-   "pushed": "2026-10-26",
-   "stars": 0,
-   "languages": {
-    "Python": 1435555,
-    "JavaScript": 16806
-   },
-   "commits52w": 103
-  },
-  {
-   "repo": "Kavach",
-   "size_kb": 48826,
-   "pushed": "2026-11-04",
-   "stars": 0,
-   "languages": {
-    "Kotlin": 729418,
-    "Python": 5554
-   },
-   "commits52w": 38
-  },
-  {
-   "repo": "Vectra",
-   "size_kb": 587,
-   "pushed": "2026-05-15",
-   "stars": 0,
-   "languages": {
-    "TypeScript": 292196,
-    "Python": 238883,
-    "JavaScript": 1003
-   },
-   "commits52w": 6
-  },
-  {
-   "repo": "B-TreeStorageSystem",
-   "size_kb": 537,
-   "pushed": "2026-11-28",
-   "stars": 0,
-   "languages": {
-    "C++": 243231,
-    "TypeScript": 172920
-   },
-   "commits52w": 13
-  },
-  {
-   "repo": "DepthCore",
-   "size_kb": 2922,
-   "pushed": "2026-09-01",
-   "stars": 0,
-   "languages": {
-    "C++": 1660645,
-    "C": 272879,
-    "Python": 9148
-   },
-   "commits52w": 1
-  },
-  {
-   "repo": "Quasar-Compute",
-   "size_kb": 323,
-   "pushed": "2026-11-28",
-   "stars": 0,
-   "languages": {
-    "Python": 675589
-   },
-   "commits52w": 1
-  },
-  {
-   "repo": "EyesUp",
-   "size_kb": 978,
-   "pushed": "2026-11-28",
-   "stars": 0,
-   "languages": {
-    "Kotlin": 421795
-   },
-   "commits52w": 91
-  },
-  {
-   "repo": "Axiom-FSM",
-   "size_kb": 2815,
-   "pushed": "2026-08-29",
-   "stars": 0,
-   "languages": {
-    "Ragel": 19063848,
-    "C++": 272793,
-    "TypeScript": 13488,
-    "Ruby": 10237,
-    "C": 4389
-   },
-   "commits52w": 3
-  },
-  {
-   "repo": "Spatio-Temporal-Tumour-Detection",
-   "size_kb": 39,
-   "pushed": "2026-09-01",
-   "stars": 0,
-   "languages": {
-    "Python": 91946
-   },
-   "commits52w": 5
-  }
- ],
  "updated": "2026-12-18"
 }
