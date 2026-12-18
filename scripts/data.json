@@ -29,6 +29,42 @@
  ],
  "feed": [
   {
+   "repo": "trapdoor-marks",
+   "sha": "0ee800b",
+   "date": "2026-12-18",
+   "msg": "Rewrite the README around results; add the borrower explorer"
+  },
+  {
+   "repo": "trapdoor-marks",
+   "sha": "a63d83f",
+   "date": "2026-12-18",
+   "msg": "Describe the forward test and its rehearsal"
+  },
+  {
+   "repo": "trapdoor-marks",
+   "sha": "c3d8da2",
+   "date": "2026-12-18",
+   "msg": "Freeze and score both loan models and fund rankings; draft the F"
+  },
+  {
+   "repo": "trapdoor-marks",
+   "sha": "f80d6dc",
+   "date": "2026-12-18",
+   "msg": "Report the discount tests: buying cheap funds failed, discounts "
+  },
+  {
+   "repo": "trapdoor-marks",
+   "sha": "7d3e86c",
+   "date": "2026-12-18",
+   "msg": "Fix the NAV lead specification before computing it"
+  },
+  {
+   "repo": "trapdoor-marks",
+   "sha": "3ad945a",
+   "date": "2026-12-18",
+   "msg": "Fix the discount relative-value specification before computing r"
+  },
+  {
    "repo": "Thanatos",
    "sha": "9026cc2",
    "date": "2026-12-11",
@@ -45,48 +81,12 @@
    "sha": "b48d54a",
    "date": "2026-12-11",
    "msg": "site: 'Every prediction' section with all registered outcomes, t"
-  },
-  {
-   "repo": "Thanatos",
-   "sha": "72c21e1",
-   "date": "2026-12-11",
-   "msg": "double-check: half-up rounding in Table IV, populations named fo"
-  },
-  {
-   "repo": "Thanatos",
-   "sha": "156dec5",
-   "date": "2026-12-11",
-   "msg": "review log: adaptive auditor and final state; refresh exported U"
-  },
-  {
-   "repo": "Thanatos",
-   "sha": "f1804c6",
-   "date": "2026-12-11",
-   "msg": "adaptive attacker (H21-H22) scored and logged: gemma H21 not sup"
-  },
-  {
-   "repo": "Ragnarok",
-   "sha": "98cd13d",
-   "date": "2026-10-26",
-   "msg": "fix(agent): connection questions answered from the real connecto"
-  },
-  {
-   "repo": "Ragnarok",
-   "sha": "28924e8",
-   "date": "2026-10-26",
-   "msg": "fix(ui): small windows - compact header, scrolling graph bar and"
-  },
-  {
-   "repo": "Ragnarok",
-   "sha": "aef8966",
-   "date": "2026-10-26",
-   "msg": "fix(digest): loosen topic-merge thresholds (13/15 same-topic pai"
   }
  ],
  "created": "2024-11-10",
- "repos": 20,
- "followers": 15,
- "contributions": 377,
+ "repos": 21,
+ "followers": 14,
+ "contributions": 392,
  "days": [
   [
    "2025-12-14",
@@ -1563,10 +1563,14 @@
   [
    "2026-12-17",
    0
+  ],
+  [
+   "2026-12-18",
+   15
   ]
  ],
  "languages": {
-  "Python": 5,
+  "Python": 6,
   "C": 2,
   "Kotlin": 2,
   "Ragel": 1,
@@ -1699,5 +1703,5 @@
    "commits52w": 5
   }
  ],
- "updated": "2026-12-17"
+ "updated": "2026-12-18"
 }
