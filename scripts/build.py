@@ -171,9 +171,11 @@ def fetch_data() -> dict:
         pass
     feed = []
     for r in sorted((r for r in repos if not r["fork"] and r["name"] not in (USER, "til")), key=lambda r: r["pushed_at"], reverse=True)[:8]:
-        for c in gh(f"/repos/{USER}/{r['name']}/commits?per_page=6", token) or []:
-            if (c.get("author") or {}).get("login") != USER:
+        kept = 0
+        for c in gh(f"/repos/{USER}/{r['name']}/commits?per_page=10", token) or []:
+            if (c.get("author") or {}).get("login") != USER or kept == 3:
                 continue
+            kept += 1
             feed.append({"repo": r["name"], "sha": c["sha"][:7], "date": c["commit"]["author"]["date"][:10],
                          "msg": c["commit"]["message"].splitlines()[0][:64]})
     feed.sort(key=lambda f: f["date"], reverse=True)

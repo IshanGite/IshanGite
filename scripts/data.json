@@ -29,6 +29,12 @@
  ],
  "feed": [
   {
+   "repo": "Thanatos",
+   "sha": "2668d7c",
+   "date": "2026-12-18",
+   "msg": "Add missing frontend/src/lib/utils.js"
+  },
+  {
    "repo": "trapdoor-marks",
    "sha": "0ee800b",
    "date": "2026-12-18",
@@ -47,24 +53,6 @@
    "msg": "Freeze and score both loan models and fund rankings; draft the F"
   },
   {
-   "repo": "trapdoor-marks",
-   "sha": "f80d6dc",
-   "date": "2026-12-18",
-   "msg": "Report the discount tests: buying cheap funds failed, discounts "
-  },
-  {
-   "repo": "trapdoor-marks",
-   "sha": "7d3e86c",
-   "date": "2026-12-18",
-   "msg": "Fix the NAV lead specification before computing it"
-  },
-  {
-   "repo": "trapdoor-marks",
-   "sha": "3ad945a",
-   "date": "2026-12-18",
-   "msg": "Fix the discount relative-value specification before computing r"
-  },
-  {
    "repo": "Thanatos",
    "sha": "9026cc2",
    "date": "2026-12-11",
@@ -77,16 +65,28 @@
    "msg": "site: ambient layer (pointer light, grain, vignette, scroll prog"
   },
   {
-   "repo": "Thanatos",
-   "sha": "b48d54a",
-   "date": "2026-12-11",
-   "msg": "site: 'Every prediction' section with all registered outcomes, t"
+   "repo": "Ragnarok",
+   "sha": "98cd13d",
+   "date": "2026-10-26",
+   "msg": "fix(agent): connection questions answered from the real connecto"
+  },
+  {
+   "repo": "Ragnarok",
+   "sha": "28924e8",
+   "date": "2026-10-26",
+   "msg": "fix(ui): small windows - compact header, scrolling graph bar and"
+  },
+  {
+   "repo": "Ragnarok",
+   "sha": "aef8966",
+   "date": "2026-10-26",
+   "msg": "fix(digest): loosen topic-merge thresholds (13/15 same-topic pai"
   }
  ],
  "created": "2024-11-10",
  "repos": 21,
  "followers": 14,
- "contributions": 390,
+ "contributions": 392,
  "days": [
   [
    "2025-12-14",
@@ -1566,7 +1566,7 @@
   ],
   [
    "2026-12-18",
-   16
+   18
   ]
  ],
  "languages": {
