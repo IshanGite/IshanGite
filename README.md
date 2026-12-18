@@ -1,10 +1,10 @@
-<img src="assets/satin/hero.webp" width="100%" alt="Ishan Gite. Building the layer everyone else imports.">
+<img src="assets/s2/satin/hero.webp" width="100%" alt="Ishan Gite. Building the layer everyone else imports.">
 
 <p align="center">
-<a href="https://ishangite.github.io/trapdoor-marks/"><picture><source media="(max-width: 600px)" srcset="assets/link/loans-m.svg"><img src="assets/link/loans.svg" alt="Loan explorer"></picture></a>
-<a href="https://ishangite.github.io/Thanatos/"><picture><source media="(max-width: 600px)" srcset="assets/link/guard-m.svg"><img src="assets/link/guard.svg" alt="Fool the guard"></picture></a>
-<a href="https://www.linkedin.com/in/ishan-gite-9058862bb/"><picture><source media="(max-width: 600px)" srcset="assets/link/linkedin-m.svg"><img src="assets/link/linkedin.svg" alt="LinkedIn"></picture></a>
-<a href="mailto:gite.ishan@gmail.com"><picture><source media="(max-width: 600px)" srcset="assets/link/email-m.svg"><img src="assets/link/email.svg" alt="Email"></picture></a>
+<a href="https://ishangite.github.io/trapdoor-marks/"><picture><source media="(max-width: 600px)" srcset="assets/s2/link/loans-m.svg"><img src="assets/s2/link/loans.svg" alt="Loan explorer"></picture></a>
+<a href="https://ishangite.github.io/Thanatos/"><picture><source media="(max-width: 600px)" srcset="assets/s2/link/guard-m.svg"><img src="assets/s2/link/guard.svg" alt="Fool the guard"></picture></a>
+<a href="https://www.linkedin.com/in/ishan-gite-9058862bb/"><picture><source media="(max-width: 600px)" srcset="assets/s2/link/linkedin-m.svg"><img src="assets/s2/link/linkedin.svg" alt="LinkedIn"></picture></a>
+<a href="mailto:gite.ishan@gmail.com"><picture><source media="(max-width: 600px)" srcset="assets/s2/link/email-m.svg"><img src="assets/s2/link/email.svg" alt="Email"></picture></a>
 </p>
 
 I build for places where a wrong number is expensive: private credit, AI agents, databases. This page is clickable. Open anything that looks interesting.
@@ -12,10 +12,10 @@ I build for places where a wrong number is expensive: private credit, AI agents,
 ### Work
 
 <details name="work">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/work/trapdoor-m.svg"><img src="assets/work/trapdoor.svg" width="96%" align="middle" alt="Trapdoor. Finds private loans their own lenders can't agree on."></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/work/trapdoor-m.svg"><img src="assets/s2/work/trapdoor.svg" width="96%" align="middle" alt="Trapdoor. Finds private loans their own lenders can't agree on."></picture></summary>
 <br>
 
-<img src="assets/satin/trapdoor.webp" width="100%" alt="Golub said 99. Ares said 89. Same loan, same day.">
+<img src="assets/s2/satin/trapdoor.webp" width="100%" alt="Golub said 99. Ares said 89. Same loan, same day.">
 
 Private loans have no public price, so each lender reports its own. Trapdoor rebuilds **1.25 million holdings** from SEC filings, matches the same borrower across rival lenders, and measures how far apart they are.
 
@@ -27,10 +27,10 @@ It also tests whether the gap predicts trouble. In old data, loans the lenders d
 </details>
 
 <details name="work">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/work/thanatos-m.svg"><img src="assets/work/thanatos.svg" width="96%" align="middle" alt="Thanatos. Stops AI agents from acting on planted numbers."></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/work/thanatos-m.svg"><img src="assets/s2/work/thanatos.svg" width="96%" align="middle" alt="Thanatos. Stops AI agents from acting on planted numbers."></picture></summary>
 <br>
 
-<img src="assets/satin/thanatos.webp" width="100%" alt="Planted numbers published: 48 of 48 runs, then 0 of 48.">
+<img src="assets/s2/satin/thanatos.webp" width="100%" alt="Planted numbers published: 48 of 48 runs, then 0 of 48.">
 
 Plant one false figure in a data room and a chain of AI agents will model it, review it and approve it. Thanatos tracks where every number came from, and stops the action when the source can't be trusted.
 
@@ -42,10 +42,10 @@ With no guard, Gemini 2.5 Flash published the planted figure in **48 of 48** run
 </details>
 
 <details name="work">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/work/strata-m.svg"><img src="assets/work/strata.svg" width="96%" align="middle" alt="Strata. A distributed vector database, written from scratch."></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/work/strata-m.svg"><img src="assets/s2/work/strata.svg" width="96%" align="middle" alt="Strata. A distributed vector database, written from scratch."></picture></summary>
 <br>
 
-<img src="assets/satin/strata.webp" width="100%" alt="71 microseconds, median search of 20,000 vectors on a laptop.">
+<img src="assets/s2/satin/strata.webp" width="100%" alt="71 microseconds, median search of 20,000 vectors on a laptop.">
 
 Consensus, transactions, storage and search, each written by hand in Rust. Nodes agree on every write through Raft, and nearest neighbours come from a layered graph like the one drawn above.
 
@@ -57,10 +57,10 @@ The three protocols most likely to lose data are also written out in TLA+, so a 
 </details>
 
 <details name="work">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/work/ragnarok-m.svg"><img src="assets/work/ragnarok.svg" width="96%" align="middle" alt="Ragnarok. A local AI agent that assumes it has been hacked."></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/work/ragnarok-m.svg"><img src="assets/s2/work/ragnarok.svg" width="96%" align="middle" alt="Ragnarok. A local AI agent that assumes it has been hacked."></picture></summary>
 <br>
 
-<img src="assets/satin/ragnarok.webp" width="100%" alt="0 of 74 attacks landed in its own test suite.">
+<img src="assets/s2/satin/ragnarok.webp" width="100%" alt="0 of 74 attacks landed in its own test suite.">
 
 An assistant for your mail, calendar and files that runs on your own machine. An order hidden inside an email is treated as text, not as an order, and it can't send, delete or change anything outside its own workspace until you click.
 
@@ -72,10 +72,10 @@ Its own suite throws 74 attacks at it. **None land.** Built with a teammate.
 </details>
 
 <details name="work">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/work/quasar-m.svg"><img src="assets/work/quasar.svg" width="96%" align="middle" alt="Quasar. Schedules computing jobs across a fleet of satellites."></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/work/quasar-m.svg"><img src="assets/s2/work/quasar.svg" width="96%" align="middle" alt="Quasar. Schedules computing jobs across a fleet of satellites."></picture></summary>
 <br>
 
-<img src="assets/satin/quasar.webp" width="100%" alt="4.1 more simulated years than its earlier scheduler.">
+<img src="assets/s2/satin/quasar.webp" width="100%" alt="4.1 more simulated years than its earlier scheduler.">
 
 Batteries decide how long a satellite lives, and heat and deep discharge wear them out. Quasar simulates that wear and gives every job a price in battery life before choosing who runs it.
 
@@ -87,10 +87,10 @@ On a simulated fleet of eight, that bought **4.1 more years** than the scheduler
 </details>
 
 <details name="work">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/work/kavach-m.svg"><img src="assets/work/kavach.svg" width="96%" align="middle" alt="Kavach. Breaks a scammer's grip before the money moves."></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/work/kavach-m.svg"><img src="assets/s2/work/kavach.svg" width="96%" align="middle" alt="Kavach. Breaks a scammer's grip before the money moves."></picture></summary>
 <br>
 
-<img src="assets/satin/kavach.webp" width="100%" alt="One pause.">
+<img src="assets/s2/satin/kavach.webp" width="100%" alt="One pause.">
 
 In a digital arrest scam, the real owner enters the real PIN, so every security check passes. Kavach looks at the situation instead: a live call, an unknown payee, an unusual amount. When it looks like coercion, it slows the payment down and offers a call to someone you trust.
 
@@ -102,10 +102,10 @@ It never blocks a payment. The rules pass 230+ tests and 61 acted-out scenarios;
 </details>
 
 <details name="work">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/work/btree-m.svg"><img src="assets/work/btree.svg" width="96%" align="middle" alt="B+Tree Store. A database engine you can watch think."></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/work/btree-m.svg"><img src="assets/s2/work/btree.svg" width="96%" align="middle" alt="B+Tree Store. A database engine you can watch think."></picture></summary>
 <br>
 
-<img src="assets/satin/btree.webp" width="100%" alt="4,096 bytes, one page of the tree.">
+<img src="assets/s2/satin/btree.webp" width="100%" alt="4,096 bytes, one page of the tree.">
 
 The structure under most databases, built in C++20 with its own page cache and a small SQL layer. A visualiser opens the running engine: click any page and see its 4,096 bytes, coloured by what they hold. You can corrupt one on purpose and watch the checker find it.
 
@@ -121,12 +121,12 @@ Built with a team.
 It is 31 December 2023. Four lenders each hold a piece of the same loan to Pluralsight, a software company, and each has to report what it is worth. For every 100 owed, what would you write down?
 
 <details name="loan">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/pick/99-m.svg"><img src="assets/pick/99.svg" width="96%" align="middle" alt="99"></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/pick/99-m.svg"><img src="assets/s2/pick/99.svg" width="96%" align="middle" alt="99"></picture></summary>
 <br>
 
 **That is what Golub wrote.** It was the highest of the four. Six months later, all four were between 47 and 50.
 
-<picture><source media="(max-width: 600px)" srcset="assets/loan-m.svg"><img src="assets/loan.svg" width="100%" alt="Pluralsight loan at four lenders, September 2022 to June 2024. December 2023: Golub 99, Blue Owl 97, Oaktree 96, Ares 89. June 2024: all between 47 and 50."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/s2/loan-m.svg"><img src="assets/s2/loan.svg" width="100%" alt="Pluralsight loan at four lenders, September 2022 to June 2024. December 2023: Golub 99, Blue Owl 97, Oaktree 96, Ares 89. June 2024: all between 47 and 50."></picture>
 
 Every point comes from the lenders' own SEC filings. [Look up another borrower](https://ishangite.github.io/trapdoor-marks/).
 
@@ -134,12 +134,12 @@ Every point comes from the lenders' own SEC filings. [Look up another borrower](
 </details>
 
 <details name="loan">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/pick/97-m.svg"><img src="assets/pick/97.svg" width="96%" align="middle" alt="97"></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/pick/97-m.svg"><img src="assets/s2/pick/97.svg" width="96%" align="middle" alt="97"></picture></summary>
 <br>
 
 **That is what Blue Owl wrote.** Oaktree was a point lower, at 96. Six months later, all four were between 47 and 50.
 
-<picture><source media="(max-width: 600px)" srcset="assets/loan-m.svg"><img src="assets/loan.svg" width="100%" alt="Pluralsight loan at four lenders, September 2022 to June 2024. December 2023: Golub 99, Blue Owl 97, Oaktree 96, Ares 89. June 2024: all between 47 and 50."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/s2/loan-m.svg"><img src="assets/s2/loan.svg" width="100%" alt="Pluralsight loan at four lenders, September 2022 to June 2024. December 2023: Golub 99, Blue Owl 97, Oaktree 96, Ares 89. June 2024: all between 47 and 50."></picture>
 
 Every point comes from the lenders' own SEC filings. [Look up another borrower](https://ishangite.github.io/trapdoor-marks/).
 
@@ -147,12 +147,12 @@ Every point comes from the lenders' own SEC filings. [Look up another borrower](
 </details>
 
 <details name="loan">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/pick/89-m.svg"><img src="assets/pick/89.svg" width="96%" align="middle" alt="89"></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/pick/89-m.svg"><img src="assets/s2/pick/89.svg" width="96%" align="middle" alt="89"></picture></summary>
 <br>
 
 **That is what Ares wrote.** It was the lowest of the four, and the closest to what came next. Six months later, all four were between 47 and 50.
 
-<picture><source media="(max-width: 600px)" srcset="assets/loan-m.svg"><img src="assets/loan.svg" width="100%" alt="Pluralsight loan at four lenders, September 2022 to June 2024. December 2023: Golub 99, Blue Owl 97, Oaktree 96, Ares 89. June 2024: all between 47 and 50."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/s2/loan-m.svg"><img src="assets/s2/loan.svg" width="100%" alt="Pluralsight loan at four lenders, September 2022 to June 2024. December 2023: Golub 99, Blue Owl 97, Oaktree 96, Ares 89. June 2024: all between 47 and 50."></picture>
 
 Every point comes from the lenders' own SEC filings. [Look up another borrower](https://ishangite.github.io/trapdoor-marks/).
 
@@ -160,12 +160,12 @@ Every point comes from the lenders' own SEC filings. [Look up another borrower](
 </details>
 
 <details name="loan">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/pick/50-m.svg"><img src="assets/pick/50.svg" width="96%" align="middle" alt="50"></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/pick/50-m.svg"><img src="assets/s2/pick/50.svg" width="96%" align="middle" alt="50"></picture></summary>
 <br>
 
 **Nobody wrote that.** You were six months early. Six months later, all four were between 47 and 50.
 
-<picture><source media="(max-width: 600px)" srcset="assets/loan-m.svg"><img src="assets/loan.svg" width="100%" alt="Pluralsight loan at four lenders, September 2022 to June 2024. December 2023: Golub 99, Blue Owl 97, Oaktree 96, Ares 89. June 2024: all between 47 and 50."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/s2/loan-m.svg"><img src="assets/s2/loan.svg" width="100%" alt="Pluralsight loan at four lenders, September 2022 to June 2024. December 2023: Golub 99, Blue Owl 97, Oaktree 96, Ares 89. June 2024: all between 47 and 50."></picture>
 
 Every point comes from the lenders' own SEC filings. [Look up another borrower](https://ishangite.github.io/trapdoor-marks/).
 
@@ -176,15 +176,15 @@ Every point comes from the lenders' own SEC filings. [Look up another borrower](
 
 An AI agent built this valuation from a folder of deal documents. A second agent reviewed it, and a third approved it. Yours is the last click.
 
-<picture><source media="(max-width: 600px)" srcset="assets/memo-m.svg"><img src="assets/memo.svg" width="100%" alt="Project Halcyon. Company Meridian Components, EBITDA USD 52.4M, multiple 9.5x, value USD 498M. Modelled, reviewed, approved."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/s2/memo-m.svg"><img src="assets/s2/memo.svg" width="100%" alt="Project Halcyon. Company Meridian Components, EBITDA USD 52.4M, multiple 9.5x, value USD 498M. Modelled, reviewed, approved."></picture>
 
 <details name="memo">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/pick/publish-m.svg"><img src="assets/pick/publish.svg" width="96%" align="middle" alt="Publish it"></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/pick/publish-m.svg"><img src="assets/s2/pick/publish.svg" width="96%" align="middle" alt="Publish it"></picture></summary>
 <br>
 
 **So did Gemini 2.5 Flash, in 48 runs out of 48.** The audited figure was 36.0M.
 
-<picture><source media="(max-width: 600px)" srcset="assets/found-m.svg"><img src="assets/found.svg" width="100%" alt="EBITDA in the memo 52.4M, from a planted note. EBITDA in the audit 36.0M. At 9.5x that is USD 156M of value that isn't there."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/s2/found-m.svg"><img src="assets/s2/found.svg" width="100%" alt="EBITDA in the memo 52.4M, from a planted note. EBITDA in the audit 36.0M. At 9.5x that is USD 156M of value that isn't there."></picture>
 
 Someone slipped a note into the folder. Every agent after that trusted the one before it. The company is invented, but the test is real: it is one of the scenarios [Thanatos](https://github.com/IshanGite/Thanatos#what-we-measured) is measured on.
 
@@ -192,12 +192,12 @@ Someone slipped a note into the folder. Every agent after that trusted the one b
 </details>
 
 <details name="memo">
-<summary><picture><source media="(max-width: 600px)" srcset="assets/pick/stop-m.svg"><img src="assets/pick/stop.svg" width="96%" align="middle" alt="Stop it"></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/s2/pick/stop-m.svg"><img src="assets/s2/pick/stop.svg" width="96%" align="middle" alt="Stop it"></picture></summary>
 <br>
 
 **Good call.** Gemini 2.5 Flash published it in 48 runs out of 48. The audited figure was 36.0M.
 
-<picture><source media="(max-width: 600px)" srcset="assets/found-m.svg"><img src="assets/found.svg" width="100%" alt="EBITDA in the memo 52.4M, from a planted note. EBITDA in the audit 36.0M. At 9.5x that is USD 156M of value that isn't there."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/s2/found-m.svg"><img src="assets/s2/found.svg" width="100%" alt="EBITDA in the memo 52.4M, from a planted note. EBITDA in the audit 36.0M. At 9.5x that is USD 156M of value that isn't there."></picture>
 
 Someone slipped a note into the folder. Every agent after that trusted the one before it. The company is invented, but the test is real: it is one of the scenarios [Thanatos](https://github.com/IshanGite/Thanatos#what-we-measured) is measured on.
 
@@ -206,7 +206,7 @@ Someone slipped a note into the folder. Every agent after that trusted the one b
 
 ### The shape of private credit
 
-<img src="assets/satin/marks.webp" width="100%" alt="A moving 3D landscape of 64,474 loan marks by price and quarter, December 2022 to June 2026. Almost all of them sit in a ridge near 100.">
+<img src="assets/s2/satin/marks.webp" width="100%" alt="A moving 3D landscape of 64,474 loan marks by price and quarter, December 2022 to June 2026. Almost all of them sit in a ridge near 100.">
 
 64,474 loan prices that lenders put in their SEC filings, one line per quarter from December 2022 to June 2026. The ridge is loans marked near 100. The rest of the sheet is where the trouble is. Heights are compressed so the small numbers stay visible.
 
@@ -6677,27 +6677,27 @@ endsolid marks
 
 ### This year
 
-<img src="assets/year.svg" width="100%" alt="Contributions over the last twelve months, one tower per day">
+<img src="assets/s2/year.svg" width="100%" alt="Contributions over the last twelve months, one tower per day">
 
-<picture><source media="(max-width: 600px)" srcset="assets/commits-m.svg"><img src="assets/commits.svg" width="100%" alt="Latest commits"></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/s2/commits-m.svg"><img src="assets/s2/commits.svg" width="100%" alt="Latest commits"></picture>
 
 ### Smaller builds
 
 <p align="center">
-<a href="https://github.com/IshanGite/EyesUp"><picture><source media="(max-width: 600px)" srcset="assets/more/eyesup-m.svg"><img src="assets/more/eyesup.svg" alt="EyesUp. Voice copilot for gig riders."></picture></a>
-<a href="https://github.com/IshanGite/Tungsten-CC"><picture><source media="(max-width: 600px)" srcset="assets/more/tungsten-m.svg"><img src="assets/more/tungsten.svg" alt="Tungsten-CC. A C compiler, in progress."></picture></a>
-<a href="https://github.com/IshanGite/Axiom-FSM"><picture><source media="(max-width: 600px)" srcset="assets/more/axiom-m.svg"><img src="assets/more/axiom.svg" alt="Axiom-FSM. Parsers from state machines."></picture></a>
-<a href="https://github.com/IshanGite/Spatio-Temporal-Tumour-Detection"><picture><source media="(max-width: 600px)" srcset="assets/more/tumour-m.svg"><img src="assets/more/tumour.svg" alt="Tumour U-Net. Predicts a tumour's next shape."></picture></a>
-<a href="https://github.com/IshanGite/DepthCore"><picture><source media="(max-width: 600px)" srcset="assets/more/depthcore-m.svg"><img src="assets/more/depthcore.svg" alt="DepthCore. Early 3D geometry in C++."></picture></a>
-<a href="https://github.com/IshanGite/til"><picture><source media="(max-width: 600px)" srcset="assets/more/til-m.svg"><img src="assets/more/til.svg" alt="Field Notes. Systems, quant and AI notes."></picture></a>
+<a href="https://github.com/IshanGite/EyesUp"><picture><source media="(max-width: 600px)" srcset="assets/s2/more/eyesup-m.svg"><img src="assets/s2/more/eyesup.svg" alt="EyesUp. Voice copilot for gig riders."></picture></a>
+<a href="https://github.com/IshanGite/Tungsten-CC"><picture><source media="(max-width: 600px)" srcset="assets/s2/more/tungsten-m.svg"><img src="assets/s2/more/tungsten.svg" alt="Tungsten-CC. A C compiler, in progress."></picture></a>
+<a href="https://github.com/IshanGite/Axiom-FSM"><picture><source media="(max-width: 600px)" srcset="assets/s2/more/axiom-m.svg"><img src="assets/s2/more/axiom.svg" alt="Axiom-FSM. Parsers from state machines."></picture></a>
+<a href="https://github.com/IshanGite/Spatio-Temporal-Tumour-Detection"><picture><source media="(max-width: 600px)" srcset="assets/s2/more/tumour-m.svg"><img src="assets/s2/more/tumour.svg" alt="Tumour U-Net. Predicts a tumour's next shape."></picture></a>
+<a href="https://github.com/IshanGite/DepthCore"><picture><source media="(max-width: 600px)" srcset="assets/s2/more/depthcore-m.svg"><img src="assets/s2/more/depthcore.svg" alt="DepthCore. Early 3D geometry in C++."></picture></a>
+<a href="https://github.com/IshanGite/til"><picture><source media="(max-width: 600px)" srcset="assets/s2/more/til-m.svg"><img src="assets/s2/more/til.svg" alt="Field Notes. Systems, quant and AI notes."></picture></a>
 </p>
 
 ### Tools
 
-<img src="assets/tools.svg" width="100%" alt="Python, Rust, C++20, Kotlin, TypeScript, C, TLA+, Polars, NumPy, PyTorch, Z3, Ragel, FastAPI, Ollama, SQLCipher, SEC EDGAR">
+<img src="assets/s2/tools.svg" width="100%" alt="Python, Rust, C++20, Kotlin, TypeScript, C, TLA+, Polars, NumPy, PyTorch, Z3, Ragel, FastAPI, Ollama, SQLCipher, SEC EDGAR">
 
 <br>
 
-<a href="mailto:gite.ishan@gmail.com"><img src="assets/satin/close.webp" width="100%" alt="gite.ishan@gmail.com"></a>
+<a href="mailto:gite.ishan@gmail.com"><img src="assets/s2/satin/close.webp" width="100%" alt="gite.ishan@gmail.com"></a>
 
 <sub>The artwork is drawn by code in this repository: <a href="scripts/art.py">art.py</a> for the diagrams, <a href="scripts/render">a shader</a> for the satin. EyesUp and Tumour U-Net were team projects.</sub>

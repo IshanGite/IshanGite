@@ -3,7 +3,7 @@
 
   python scripts/art.py     # live data if GITHUB_TOKEN is set, else scripts/data.json
 
-The satin images (assets/satin/*.webp) are rendered separately: see scripts/render.
+The satin images (assets/<set>/satin/*.webp) are rendered separately: see scripts/render.
 Every project row has a wide version and a narrow one for phones.
 """
 from __future__ import annotations
@@ -21,6 +21,7 @@ import build as B
 INK, LIFT = "#0a0b0f", "#14161c"           # panel, and its lit corner
 PEARL, MIST, ICE, DEEP = "#ecebea", "#9a9faa", "#a9c4f5", "#4f6796"
 W, N = 880, 440                            # wide and narrow canvases
+SET = "s2"                                 # folder for this set of images. GitHub and browsers cache by path, so rename it when a size changes
 
 
 # ── type ─────────────────────────────────────────────────────────────────────
@@ -245,15 +246,22 @@ WORK = [
 ]
 
 
+def scaled(art, k, x, y, type_=1.25):
+    """An illustration at k times its size, with its labels kept readable."""
+    art = re.sub(r'font-size="([\d.]+)"', lambda m: f'font-size="{float(m[1]) * type_:.1f}"', art)
+    return f'<g transform="translate({x} {y}) scale({k})">{art}</g>'
+
+
 def row(i, item, narrow=False):
     key, name, line, tag, art = item
     a, css = art()
+    keys = 1.05 if key == "btree" else 1.25
     if narrow:
-        h = 400
-        b = T(28, 66, name, 46, ls=-.045) + "".join(T(29, 102 + k * 28, l, 22, MIST) for k, l in enumerate(wrap(line, 22, N - 56))) + f'<g transform="translate(20 186)">{a}</g>'
-        return panel(N, h, b, css, f"{name}. {line}", 22, i * 2)
-    b = T(34, 88, name, 50, ls=-.05) + "".join(T(36, 120 + k * 24, l, 18.5, MIST) for k, l in enumerate(wrap(line, 18.5, 330))) + T(36, 40, tag, 13.5, MIST) + f'<g transform="translate(448 4)">{a}</g>'
-    return panel(W, 204, b, css, f"{name}. {line}", 20, i * 2)
+        h = 252
+        b = T(24, 48, name, 33, ls=-.045) + "".join(T(25, 74 + k * 22, l, 17, MIST) for k, l in enumerate(wrap(line, 17, N - 50))) + scaled(a, .74, 70, 100, keys)
+        return panel(N, h, b, css, f"{name}. {line}", 18, i * 2)
+    b = T(28, 54, name, 31, ls=-.045) + T(29, 81, line, 15.5, MIST) + T(29, 108, tag, 12.5, "#6d7280") + scaled(a, .66, 590, 4, keys)
+    return panel(W, 136, b, css, f"{name}. {line}", 16, i * 2)
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -261,9 +269,9 @@ def row(i, item, narrow=False):
 # ═════════════════════════════════════════════════════════════════════════════
 def loan(narrow=False):
     """All four lenders' marks on the same loan."""
-    w, h = (N, 420) if narrow else (W, 380)
-    fs = 19 if narrow else 16
-    x0, x1, y0, y1 = (28, N - 118, 60, h - 64) if narrow else (36, W - 190, 60, h - 60)
+    w, h = (N, 330) if narrow else (W, 286)
+    fs = 17 if narrow else 14.5
+    x0, x1, y0, y1 = (26, N - 112, 46, h - 52) if narrow else (32, W - 180, 44, h - 50)
     X, Y = lambda i: x0 + (x1 - x0) * i / 7, lambda v: y0 + (100 - v) / 55 * (y1 - y0)
     cols = {"Golub": PEARL, "Blue Owl": MIST, "Oaktree": DEEP, "Ares": ICE}
     b = [f'<rect x="{X(5) - 22:.1f}" y="0" width="44" height="{h}" fill="{ICE}" fill-opacity=".07"/>']
@@ -274,9 +282,9 @@ def loan(narrow=False):
         b.append(f'<path class="dr" pathLength="100" d="{path([(X(i), Y(v)) for i, v in enumerate(s)])}" fill="none" stroke="{cols[n]}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="{X(5):.1f}" cy="{Y(s[5]):.1f}" r="4" fill="{cols[n]}"/>')
         last.append((n, s))
     for k, (n, s) in enumerate(last):
-        y = y0 + 8 + k * (fs + 16)
+        y = y0 + 8 + k * (fs + 13)
         b.append(f'<circle cx="{x1 + 26}" cy="{y - fs * .33:.1f}" r="4" fill="{cols[n]}"/>' + T(x1 + 38, y, n, fs - (2 if narrow else 0)) + ("" if narrow else T(w - 34, y, f"{s[5]:.0f}", fs, MIST, "end")))
-    b += [T(x0, h - 24, "Sep 2022", fs - 1, MIST), T(X(5), h - 24, "Dec 2023", fs - 1, PEARL, "middle"), T(x1 + (20 if narrow else 0), h - 24, "Jun 2024", fs - 1, MIST, "start" if narrow else "middle")]
+    b += [T(x0, h - 20, "Sep 2022", fs - 1, MIST), T(X(5), h - 20, "Dec 2023", fs - 1, PEARL, "middle"), T(x1 + (20 if narrow else 0), h - 20, "Jun 2024", fs - 1, MIST, "start" if narrow else "middle")]
     return panel(w, h, "".join(b), DRAW, "Pluralsight's loan at four lenders. December 2023: Golub 99, Blue Owl 97, Oaktree 96, Ares 89. June 2024: all between 47 and 50.", delay=3)
 
 
@@ -284,26 +292,26 @@ def memo(found=False, narrow=False):
     """The buyout memo an AI agent is asked to publish, then the same memo with its source checked."""
     rows = ([("EBITDA in the memo", "52.4M", "Planted note"), ("EBITDA in the audit", "36.0M", "Audited accounts"), ("Multiple", "9.5x", ""), ("Value that isn't there", "USD 156M", "")] if found else
             [("Company", "Meridian Components", ""), ("EBITDA", "USD 52.4M", ""), ("Multiple", "9.5x", ""), ("Value", "USD 498M", "")])
-    w, fs, rh = (N, 20, 64) if narrow else (W, 22, 62)
-    top = 96 if narrow else 92
-    h, b = top + rh * 4 + 12, [T(28, 54, "What the agent never checked" if found else "Project Halcyon", 28 if narrow else 30, ls=-.035)]
+    w, fs, rh = (N, 17, 48) if narrow else (W, 17.5, 44)
+    top = 66
+    h, b = top + rh * 4 + 8, [T(28, 42, "What the agent never checked" if found else "Project Halcyon", 22, ls=-.035)]
     if not narrow or not found:
-        b.append(T(w - 34, 53, "Source traced" if found else ("Approved" if narrow else "Modelled, reviewed, approved"), 16, ICE if found else MIST, "end"))
+        b.append(T(w - 34, 41, "Source traced" if found else ("Approved" if narrow else "Modelled, reviewed, approved"), 14, ICE if found else MIST, "end"))
     for k, (a, v, src) in enumerate(rows):
         y, big = top + k * rh, k == 3
-        b.append(f'<path d="M28,{y}H{w - 28}" stroke="{PEARL}" stroke-opacity="{.22 if big else .09}"/>' + T(29, y + 39, a, fs - 2, PEARL if big else MIST)
-                 + T(w - 34, y + 40, v, fs + (8 if big else 2), ICE if found and big else PEARL, "end", -.03))
+        b.append(f'<path d="M28,{y}H{w - 28}" stroke="{PEARL}" stroke-opacity="{.22 if big else .09}"/>' + T(29, y + 28, a, fs - 2, PEARL if big else MIST)
+                 + T(w - 34, y + 29, v, fs + (5 if big else 1), ICE if found and big else PEARL, "end", -.03))
         if src and not narrow:
-            b.append(T(400, y + 39, src, fs - 4, ICE if k == 0 else MIST))
+            b.append(T(400, y + 28, src, fs - 3, ICE if k == 0 else MIST))
         if found and k == 0:
-            vw = width(v, fs + 2, -.03)
-            b.append(f'<path class="dr" pathLength="100" d="M{w - 38 - vw:.0f},{y + 33}h{vw + 8:.0f}" stroke="{ICE}" stroke-width="2"/>')
+            vw = width(v, fs + 1, -.03)
+            b.append(f'<path class="dr" pathLength="100" d="M{w - 38 - vw:.0f},{y + 23}h{vw + 8:.0f}" stroke="{ICE}" stroke-width="2"/>')
     return panel(w, h, "".join(b), DRAW if found else "", "; ".join(f"{a} {v}" for a, v, _ in rows), delay=7)
 
 
 def choice(text, k, narrow=False):
-    h, W = 74, N if narrow else 880
-    return panel(W, h, T(34, 48, text, 30, ls=-.03) + f'<path d="M{W - 52},{h / 2 - 8}v16m-8,-8h16" stroke="{MIST}" stroke-width="1.6"/>', "", text, 16, k * 1.6)
+    h, W = 50, N if narrow else 880
+    return panel(W, h, T(26, 32, text, 19, ls=-.02) + f'<path d="M{W - 36},{h / 2 - 6}v12m-6,-6h12" stroke="{MIST}" stroke-width="1.6"/>', "", text, 13, k * 1.6)
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -315,10 +323,10 @@ def mix(c1, c2, t):
 
 
 def year(d):
-    H, days = 430, d["days"]
+    H, days = 318, d["days"]
     st, mx = B.activity_stats(days), max([c for _, c in days] + [1])
     nweeks = (len(days) + 6) // 7
-    wx, wy, dx, dy, ox, oy = 14.1, 2.3, -8.0, 6.0, 78, 226
+    wx, wy, dx, dy, ox, oy = 14.1, 1.9, -7.0, 4.4, 74, 150
     cells, months, last, month = [], [], None, {}
     for w in range(nweeks):
         g = []
@@ -328,7 +336,7 @@ def year(d):
             c = days[w * 7 + k][1]
             x, y = ox + w * wx + k * dx, oy + w * wy + k * dy
             ax, ay, bx, by = wx * .84, wy * .84, dx * .84, dy * .84
-            h = 10 + 190 * math.sqrt(c / mx) if c else 0
+            h = 7 + 112 * math.sqrt(c / mx) if c else 0
             t = math.sqrt(c / mx)
             top = path([(x, y - h), (x + ax, y + ay - h), (x + ax + bx, y + ay + by - h), (x + bx, y + by - h)]) + "z"
             if not c:
@@ -340,20 +348,20 @@ def year(d):
         cells.append(f'<g class="w" style="animation-delay:{.2 + w * .03:.2f}s">{"".join(g)}</g>')
         date = dt.date.fromisoformat(days[w * 7][0])
         if date.month != last and last is not None and w < nweeks - 1:
-            months.append(T(ox + w * wx + 7 * dx - 2, oy + w * wy + 7 * dy + 18, date.strftime("%b"), 14, MIST))
+            months.append(T(ox + w * wx + 7 * dx - 2, oy + w * wy + 7 * dy + 18, date.strftime("%b"), 12.5, MIST))
         last = date.month
     for date, c in days:
         month[date[:7]] = month.get(date[:7], 0) + c
     css = "@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}.w{animation:up 1s cubic-bezier(.2,.9,.2,1) both}"
-    b = [T(34, 92, st["total"], 76, ls=-.055), T(36, 122, "contributions in twelve months", 18.5, MIST),
-         T(36, 152, f"Busiest day {st['best_day'][1]}, busiest month {max(month.values())}", 15, MIST)]
+    b = [T(28, 60, st["total"], 46, ls=-.05), T(29, 84, "contributions in twelve months", 15, MIST),
+         T(29, 106, f"Busiest day {st['best_day'][1]}, busiest month {max(month.values())}", 13, "#6d7280")]
     return panel(W, H, "".join(b + cells + months), css, f"{st['total']} contributions in the last twelve months, one tower per day", delay=5)
 
 
 def commits(d, narrow=False):
     rows = d["feed"][:6]
-    w, rh, top = (N, 76, 34) if narrow else (W, 50, 22)
-    h = top + rh * len(rows) + 14
+    w, rh, top = (N, 62, 26) if narrow else (W, 37, 12)
+    h = top + rh * len(rows) + (4 if narrow else 12)
     b = []
     for k, f in enumerate(rows):
         y = top + k * rh
@@ -362,9 +370,9 @@ def commits(d, narrow=False):
         if k:
             b.append(f'<path d="M28,{y - (10 if narrow else 0)}H{w - 28}" stroke="{PEARL}" stroke-opacity=".08"/>')
         if narrow:
-            b.append(T(28, y + 18, f["repo"], 19, ICE) + T(w - 28, y + 18, when, 17, MIST, "end") + T(28, y + 46, clip(f["msg"], 19, w - 56), 19))
+            b.append(T(26, y + 14, f["repo"], 16, ICE) + T(w - 26, y + 14, when, 14.5, MIST, "end") + T(26, y + 37, clip(f["msg"], 16, w - 52), 16))
         else:
-            b.append(T(34, y + 31, f["repo"], 16.5, ICE) + T(196, y + 31, clip(f["msg"], 16.5, w - 196 - 120), 16.5) + T(w - 34, y + 31, when, 15.5, MIST, "end"))
+            b.append(T(28, y + 24, f["repo"], 14.5, ICE) + T(166, y + 24, clip(f["msg"], 14.5, w - 166 - 100), 14.5) + T(w - 28, y + 24, when, 13.5, MIST, "end"))
     return panel(w, h, "".join(b), "", "Latest commits: " + "; ".join(f"{f['repo']}, {f['msg']}" for f in rows), delay=9)
 
 
@@ -434,9 +442,9 @@ MORE = [
 def tile(i, item):
     key, name, line, art = item
     a, css = art()
-    b = f'<g transform="translate(262 20)">{a}</g>' + T(26, 62, name, 32, ls=-.045)
-    b += "".join(T(27, 90 + k * 24, l, 18.5, MIST) for k, l in enumerate(wrap(line, 18.5, 226)))
-    return panel(432, 150, b, css, f"{name}. {line}", 18, i * 2.2)
+    b = f'<g transform="translate(316 11) scale(.68)">{a}</g>' + T(22, 46, name, 24, ls=-.04)
+    b += "".join(T(23, 70, l, 15, MIST) for k, l in enumerate([line]))
+    return panel(432, 96, b, css, f"{name}. {line}", 14, i * 2.2)
 
 
 TOOLS = ["Python", "Rust", "C++20", "Kotlin", "TypeScript", "C", "TLA+", "Polars", "NumPy", "PyTorch", "Z3", "Ragel", "FastAPI", "Ollama", "SQLCipher", "SEC EDGAR"]
@@ -444,15 +452,15 @@ TOOLS = ["Python", "Rust", "C++20", "Kotlin", "TypeScript", "C", "TLA+", "Polars
 
 def tools():
     """Two slow rows of names passing each other."""
-    H, b, css = 190, [], ""
+    H, b, css = 112, [], ""
     for r, names in enumerate((TOOLS[:8], TOOLS[8:])):
-        size, gap, x, run = 54, 46, 0.0, ""
+        size, gap, x, run = 30, 30, 0.0, ""
         for k, n in enumerate(names):
             run += T(x, 0, n, size, PEARL if (k + r) % 2 == 0 else "#5d6370", ls=-.045)
             x += width(n, size, -.045) + gap
         css += f"@keyframes t{r}{{from{{transform:translateX({-x if r else 0:.0f}px)}}to{{transform:translateX({0 if r else -x:.0f}px)}}}}.t{r}{{animation:t{r} {52 + r * 10}s linear infinite}}"
         copies = math.ceil(W / x) + 1
-        b.append(f'<g transform="translate(30 {80 + r * 72})"><g class="t{r}">{"".join(f"<g transform={chr(34)}translate({x * c:.0f}){chr(34)}>{run}</g>" for c in range(copies))}</g></g>')
+        b.append(f'<g transform="translate(30 {46 + r * 42})"><g class="t{r}">{"".join(f"<g transform={chr(34)}translate({x * c:.0f}){chr(34)}>{run}</g>" for c in range(copies))}</g></g>')
     fade = (f'<defs><linearGradient id="fd"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
             f'<mask id="mk"><rect width="{W}" height="{H}" fill="url(#fd)"/></mask></defs>')
     return panel(W, H, fade + f'<g mask="url(#mk)">{"".join(b)}</g>', css, "Tools: " + ", ".join(TOOLS), delay=4)
@@ -462,7 +470,7 @@ LINKS = [("loans", "Loan explorer"), ("guard", "Fool the guard"), ("linkedin", "
 
 
 def button(i, text):
-    return panel(212, 66, T(22, 41, text, 21, ls=-.02) + arrow(180, 39, 11, MIST), "", text, 16, i * 1.2)
+    return panel(212, 46, T(18, 29, text, 16.5, ls=-.015) + arrow(184, 28, 9, MIST), "", text, 12, i * 1.2)
 
 
 def shown(image, px):
@@ -487,8 +495,8 @@ def main():
     for p in list(B.OUT.rglob("*.svg")):     # only after every image has been drawn
         p.unlink()
     for k, v in files.items():
-        (B.OUT / f"{k}.svg").parent.mkdir(parents=True, exist_ok=True)
-        (B.OUT / f"{k}.svg").write_text(v)
+        (B.OUT / SET / f"{k}.svg").parent.mkdir(parents=True, exist_ok=True)
+        (B.OUT / SET / f"{k}.svg").write_text(v)
     print(f"{len(files)} images, {sum(map(len, files.values())) // 1024} KB")
 
 
