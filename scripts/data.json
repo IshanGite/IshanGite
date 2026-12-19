@@ -1,22 +1,34 @@
 {
  "feed": [
   {
+   "repo": "trapdoor-marks",
+   "sha": "b2de3ef",
+   "date": "2026-12-18",
+   "msg": "Data audit: drop joint-venture schedules and foreign principal from the current book; add live discounts"
+  },
+  {
+   "repo": "trapdoor-marks",
+   "sha": "3404212",
+   "date": "2026-12-18",
+   "msg": "Save the gap run's inputs beside its table"
+  },
+  {
+   "repo": "Strata",
+   "sha": "caab142",
+   "date": "2026-12-18",
+   "msg": "Fix lints reported by Rust 1.100"
+  },
+  {
+   "repo": "Strata",
+   "sha": "726dab3",
+   "date": "2026-12-18",
+   "msg": "Correct the documentation to match the code"
+  },
+  {
    "repo": "Thanatos",
    "sha": "2668d7c",
    "date": "2026-12-18",
    "msg": "Add missing frontend/src/lib/utils.js"
-  },
-  {
-   "repo": "trapdoor-marks",
-   "sha": "0ee800b",
-   "date": "2026-12-18",
-   "msg": "Rewrite the README around results; add the borrower explorer"
-  },
-  {
-   "repo": "trapdoor-marks",
-   "sha": "a63d83f",
-   "date": "2026-12-18",
-   "msg": "Describe the forward test and its rehearsal"
   },
   {
    "repo": "Thanatos",
@@ -41,24 +53,12 @@
    "sha": "879c5cf",
    "date": "2026-09-06",
    "msg": "merge(ui): gold-on-black theme"
-  },
-  {
-   "repo": "EyesUp",
-   "sha": "1555b16",
-   "date": "2026-09-06",
-   "msg": "feat(ui): gold on black - one thing on screen is gold, and it is the answer"
-  },
-  {
-   "repo": "Strata",
-   "sha": "d3e1903",
-   "date": "2026-08-21",
-   "msg": "Release v0.1.0: Complete Enterprise Vector DB Architecture"
   }
  ],
  "created": "2024-11-10",
  "repos": 21,
  "followers": 14,
- "contributions": 396,
+ "contributions": 417,
  "days": [
   [
    "2025-12-14",
@@ -1538,7 +1538,11 @@
   ],
   [
    "2026-12-18",
-   22
+   43
+  ],
+  [
+   "2026-12-19",
+   0
   ]
  ],
  "languages": {
@@ -1551,5 +1555,5 @@
   "JavaScript": 1,
   "TypeScript": 1
  },
- "updated": "2026-12-18"
+ "updated": "2026-12-19"
 }
