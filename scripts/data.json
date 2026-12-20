@@ -1,16 +1,28 @@
 {
  "feed": [
   {
-   "repo": "trapdoor-marks",
-   "sha": "b2de3ef",
-   "date": "2026-12-18",
-   "msg": "Data audit: drop joint-venture schedules and foreign principal from the current book; add live discounts"
+   "repo": "trapdoor-engine",
+   "sha": "7c3f90d",
+   "date": "2026-12-20",
+   "msg": "Prepare the playable demo for the web and link it"
+  },
+  {
+   "repo": "trapdoor-engine",
+   "sha": "9c74680",
+   "date": "2026-12-20",
+   "msg": "Give the chart labels room"
   },
   {
    "repo": "trapdoor-marks",
-   "sha": "3404212",
-   "date": "2026-12-18",
-   "msg": "Save the gap run's inputs beside its table"
+   "sha": "3c1afcb",
+   "date": "2026-12-20",
+   "msg": "Point to the first published forecast"
+  },
+  {
+   "repo": "trapdoor-marks",
+   "sha": "aaadc92",
+   "date": "2026-12-20",
+   "msg": "Publish the first F1 forecast: the 2026-09-30 book"
   },
   {
    "repo": "Strata",
@@ -37,18 +49,6 @@
    "msg": "site: story mode (footnotes, ranges and long text fold until a section's details are opened, D for all), cinematic layer"
   },
   {
-   "repo": "Ragnarok",
-   "sha": "98cd13d",
-   "date": "2026-10-26",
-   "msg": "fix(agent): connection questions answered from the real connector state by code; sends to apps with no connector (WhatsA"
-  },
-  {
-   "repo": "Ragnarok",
-   "sha": "28924e8",
-   "date": "2026-10-26",
-   "msg": "fix(ui): small windows - compact header, scrolling graph bar and legend, one-line hand-off strip, tall Flow layout; noth"
-  },
-  {
    "repo": "EyesUp",
    "sha": "879c5cf",
    "date": "2026-09-06",
@@ -56,38 +56,10 @@
   }
  ],
  "created": "2024-11-10",
- "repos": 21,
+ "repos": 22,
  "followers": 14,
- "contributions": 417,
+ "contributions": 431,
  "days": [
-  [
-   "2025-12-14",
-   0
-  ],
-  [
-   "2025-12-15",
-   0
-  ],
-  [
-   "2025-12-16",
-   0
-  ],
-  [
-   "2025-12-17",
-   0
-  ],
-  [
-   "2025-12-18",
-   0
-  ],
-  [
-   "2025-12-19",
-   0
-  ],
-  [
-   "2025-12-20",
-   0
-  ],
   [
    "2025-12-21",
    0
@@ -1543,10 +1515,14 @@
   [
    "2026-12-19",
    0
+  ],
+  [
+   "2026-12-20",
+   14
   ]
  ],
  "languages": {
-  "Python": 6,
+  "Python": 7,
   "C": 2,
   "Kotlin": 2,
   "Ragel": 1,
@@ -1555,5 +1531,5 @@
   "JavaScript": 1,
   "TypeScript": 1
  },
- "updated": "2026-12-19"
+ "updated": "2026-12-20"
 }
