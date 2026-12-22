@@ -1,64 +1,64 @@
 {
  "feed": [
   {
-   "repo": "trapdoor-engine",
-   "sha": "7c3f90d",
-   "date": "2026-12-20",
-   "msg": "Prepare the playable demo for the web and link it"
+   "repo": "level3",
+   "sha": "718ceac",
+   "date": "2026-12-22",
+   "msg": "Say which filings end when; add screenshots; benchmark table from the latest run"
   },
   {
-   "repo": "trapdoor-engine",
-   "sha": "9c74680",
-   "date": "2026-12-20",
-   "msg": "Give the chart labels room"
+   "repo": "level3",
+   "sha": "9dc4080",
+   "date": "2026-12-22",
+   "msg": "Download the claims file whole: GitHub Pages gzips it, which breaks range reads"
   },
   {
-   "repo": "trapdoor-marks",
-   "sha": "3c1afcb",
-   "date": "2026-12-20",
-   "msg": "Point to the first published forecast"
+   "repo": "Vectra",
+   "sha": "4ef2e32",
+   "date": "2026-12-22",
+   "msg": "docs: describe the graph analysis that exists and list what is still a stub"
   },
   {
-   "repo": "trapdoor-marks",
-   "sha": "aaadc92",
-   "date": "2026-12-20",
-   "msg": "Publish the first F1 forecast: the 2026-09-30 book"
+   "repo": "Ragnarok",
+   "sha": "49decac",
+   "date": "2026-12-22",
+   "msg": "test(runtime): prove source independence without depending on machine speed"
   },
   {
-   "repo": "Strata",
-   "sha": "caab142",
-   "date": "2026-12-18",
-   "msg": "Fix lints reported by Rust 1.100"
+   "repo": "Ragnarok",
+   "sha": "dd3cfe5",
+   "date": "2026-12-22",
+   "msg": "fix(voice): detect silence without needing torch"
   },
   {
-   "repo": "Strata",
-   "sha": "726dab3",
-   "date": "2026-12-18",
-   "msg": "Correct the documentation to match the code"
+   "repo": "Quasar-Compute",
+   "sha": "c9fabdc",
+   "date": "2026-12-22",
+   "msg": "Drop Python 3.9, which the test machines no longer provide"
   },
   {
-   "repo": "Thanatos",
-   "sha": "2668d7c",
-   "date": "2026-12-18",
-   "msg": "Add missing frontend/src/lib/utils.js"
+   "repo": "Quasar-Compute",
+   "sha": "0413be6",
+   "date": "2026-12-22",
+   "msg": "Credit orbital-compute and correct the published results"
   },
   {
-   "repo": "Thanatos",
-   "sha": "9026cc2",
-   "date": "2026-12-11",
-   "msg": "site: story mode (footnotes, ranges and long text fold until a section's details are opened, D for all), cinematic layer"
+   "repo": "Axiom-FSM",
+   "sha": "71f8909",
+   "date": "2026-12-22",
+   "msg": "Credit Ragel, read real state charts in the visualiser, and generate valid benchmark charts"
   },
   {
-   "repo": "EyesUp",
-   "sha": "879c5cf",
-   "date": "2026-09-06",
-   "msg": "merge(ui): gold-on-black theme"
+   "repo": "Axiom-FSM",
+   "sha": "1be4802",
+   "date": "2026-12-22",
+   "msg": "Restore Ragel's original source and names, and remove unused language outlines"
   }
  ],
  "created": "2024-11-10",
- "repos": 22,
- "followers": 14,
- "contributions": 431,
+ "repos": 23,
+ "followers": 15,
+ "contributions": 551,
  "days": [
   [
    "2025-12-21",
@@ -1523,17 +1523,21 @@
   [
    "2026-12-21",
    0
+  ],
+  [
+   "2026-12-22",
+   120
   ]
  ],
  "languages": {
-  "Python": 7,
+  "Python": 8,
+  "C++": 2,
   "C": 2,
   "Kotlin": 2,
+  "TypeScript": 2,
+  "Rust": 2,
   "Ragel": 1,
-  "C++": 1,
-  "Rust": 1,
-  "JavaScript": 1,
-  "TypeScript": 1
+  "JavaScript": 1
  },
- "updated": "2026-12-21"
+ "updated": "2026-12-22"
 }
