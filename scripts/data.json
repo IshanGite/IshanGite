@@ -2,15 +2,15 @@
  "feed": [
   {
    "repo": "level3",
-   "sha": "718ceac",
-   "date": "2026-12-22",
-   "msg": "Say which filings end when; add screenshots; benchmark table from the latest run"
+   "sha": "2abbc2d",
+   "date": "2026-12-23",
+   "msg": "Add the listed market: prices, accounts, valuation, screening, options and rates"
   },
   {
    "repo": "level3",
-   "sha": "9dc4080",
+   "sha": "718ceac",
    "date": "2026-12-22",
-   "msg": "Download the claims file whole: GitHub Pages gzips it, which breaks range reads"
+   "msg": "Say which filings end when; add screenshots; benchmark table from the latest run"
   },
   {
    "repo": "Vectra",
@@ -58,7 +58,7 @@
  "created": "2024-11-10",
  "repos": 23,
  "followers": 15,
- "contributions": 551,
+ "contributions": 674,
  "days": [
   [
    "2025-12-21",
@@ -1527,6 +1527,10 @@
   [
    "2026-12-22",
    120
+  ],
+  [
+   "2026-12-23",
+   123
   ]
  ],
  "languages": {
@@ -1539,5 +1543,5 @@
   "Ragel": 1,
   "JavaScript": 1
  },
- "updated": "2026-12-22"
+ "updated": "2026-12-23"
 }
