@@ -2,15 +2,15 @@
  "feed": [
   {
    "repo": "level3",
-   "sha": "2abbc2d",
-   "date": "2026-12-23",
-   "msg": "Add the listed market: prices, accounts, valuation, screening, options and rates"
+   "sha": "7792eea",
+   "date": "2026-12-24",
+   "msg": "Level 3: contagion, next filings, buyouts, risk, the universe map and a two-voice guide"
   },
   {
    "repo": "level3",
-   "sha": "718ceac",
-   "date": "2026-12-22",
-   "msg": "Say which filings end when; add screenshots; benchmark table from the latest run"
+   "sha": "2abbc2d",
+   "date": "2026-12-23",
+   "msg": "Add the listed market: prices, accounts, valuation, screening, options and rates"
   },
   {
    "repo": "Vectra",
@@ -58,7 +58,7 @@
  "created": "2024-11-10",
  "repos": 23,
  "followers": 15,
- "contributions": 674,
+ "contributions": 676,
  "days": [
   [
    "2025-12-21",
@@ -1534,12 +1534,16 @@
   ],
   [
    "2026-12-24",
+   2
+  ],
+  [
+   "2026-12-25",
    0
   ]
  ],
  "languages": {
   "Python": 8,
-  "C++": 2,
+  "C++": 3,
   "C": 2,
   "Kotlin": 2,
   "TypeScript": 2,
@@ -1547,5 +1551,5 @@
   "Ragel": 1,
   "JavaScript": 1
  },
- "updated": "2026-12-24"
+ "updated": "2026-12-25"
 }
