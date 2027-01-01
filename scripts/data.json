@@ -2,15 +2,15 @@
  "feed": [
   {
    "repo": "argus",
-   "sha": "75d825b",
+   "sha": "f96ae98",
    "date": "2026-12-31",
-   "msg": "Update the documentation, results and screenshots"
+   "msg": "Correct the +11 m figures and tighten what the README and app claim"
   },
   {
    "repo": "argus",
-   "sha": "5f6015a",
+   "sha": "643eaeb",
    "date": "2026-12-31",
-   "msg": "Public page: recovery, preparation and warnings that travel without a network"
+   "msg": "Treat old warnings as old, give the answer first on phones, and show the Pune result"
   },
   {
    "repo": "level3",
@@ -57,8 +57,8 @@
  ],
  "created": "2024-11-10",
  "repos": 24,
- "followers": 15,
- "contributions": 712,
+ "followers": 16,
+ "contributions": 721,
  "days": [
   [
    "2025-12-28",
@@ -1534,7 +1534,11 @@
   ],
   [
    "2026-12-31",
-   36
+   45
+  ],
+  [
+   "2027-01-01",
+   0
   ]
  ],
  "languages": {
@@ -1548,5 +1552,5 @@
   "Ragel": 1,
   "JavaScript": 1
  },
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }
